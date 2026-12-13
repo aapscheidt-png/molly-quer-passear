@@ -2,6 +2,11 @@
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <!-- Sem user-scalable=no/maximum-scale: idosos precisam poder
+         ampliar o texto fora do jogo (e o Safari ignora a trava).
+         O zoom de toque duplo nos botões é desligado via
+         touch-action:manipulation/none + travas de gesto no JS,
+         restritos à área do jogo. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
@@ -32,6 +37,27 @@
         overscroll-behavior:none; /* segurar um botao nao arrasta a pagina */
       }
       .wrap{ max-width:920px; margin:0 auto; padding:12px 10px 30px; }
+
+      /* Toque rápido no iPhone sem o Safari maximizar a tela (zoom
+         de toque duplo) nem mostrar copiar/colar: manipulation
+         desliga o zoom de toque duplo mantendo rolagem e pinça
+         fora do jogo; seleção/callout desligados só na área do
+         jogo e nos botões, nunca no texto da página. */
+      .frame, .controls, .toolbar, .nextbanner, .energy-hud, .score-hud,
+      .tbtn, .bigbtn, .lvlbtn, .bigstagebtn, .wt-btn, .wt-thumb{
+        touch-action:manipulation;
+        -webkit-user-select:none; user-select:none;
+        -webkit-touch-callout:none;
+        -webkit-tap-highlight-color:transparent;
+      }
+      body.stage .wrap{ touch-action:manipulation; }
+      /* Segurar ESQUERDA/DIREITA (e tocar PULAR/LATIR ao mesmo
+         tempo): nenhum gesto do navegador rouba o toque. */
+      .cbtn, canvas#game{ touch-action:none; }
+      .frame img, .controls img{ -webkit-touch-callout:none; -webkit-user-drag:none; }
+      /* Os cartões (abertura/fase completa) continuam rolando
+         com o dedo quando o conteúdo é mais alto que a tela. */
+      .overlay, .overlay .card{ touch-action:pan-y; }
 
       /* ---------- Logo cartunizado premium ---------- */
       .logo{ text-align:center; margin:4px 0 2px; line-height:1; }
@@ -461,38 +487,42 @@
         width:var(--stage-w, 100vw); height:var(--stage-h, 100svh);
       }
       body.stage canvas#game{ width:100%; height:100%; }
-      body.stage .energy-hud{ top:max(10px, env(safe-area-inset-top, 0px)); left:max(10px, env(safe-area-inset-left, 0px)); width:min(190px, 36%); font-size:17px; }
+      body.stage .energy-hud{ top:max(10px, env(safe-area-inset-top, 0px)); left:max(10px, env(safe-area-inset-left, 0px)); width:min(185px, calc(var(--stage-w, 100vw) * .26)); font-size:clamp(13px, calc(var(--stage-w, 100vw) * .024), 17px); }
       body.stage .energy-hud .elabel{ display:none; }
-      body.stage .score-hud{ top:max(10px, env(safe-area-inset-top, 0px)); right:max(10px, env(safe-area-inset-right, 0px)); font-size:17px; }
-      /* Recomeçar/Pausar/Sair numa segunda fileira, logo abaixo da
-         energia e do placar: no Safari deitado a moldura é mais
-         estreita que a tela e os três botões na mesma fileira do
-         topo cobriam a barra de energia e o placar. */
+      body.stage .score-hud{ top:max(10px, env(safe-area-inset-top, 0px)); right:max(10px, env(safe-area-inset-right, 0px)); font-size:clamp(13px, calc(var(--stage-w, 100vw) * .024), 17px); }
+      /* Recomeçar/Pausar/Sair na MESMA fileira do topo, alinhados
+         com a barra de energia e o placar (pedido do Anderson: nada
+         de segunda fileira no meio da tela). O top soma o respiro
+         da moldura quando ela é mais baixa que o palco (tablet),
+         para os três ficarem exatamente na altura da energia.
+         Rótulos compactos numa linha só e fonte que encolhe com a
+         largura do palco: energia · botões · placar cabem sem se
+         cobrir mesmo no Safari deitado baixinho (932x330). */
       body.stage .toolbar{
+        --tb-fs:clamp(12px, calc(var(--stage-w, 100vw) * .021), 14.5px);
         position:absolute; z-index:31; margin:0; flex-wrap:nowrap; gap:6px;
-        top:calc(max(10px, env(safe-area-inset-top, 0px)) + 56px); left:50%; transform:translateX(-50%);
+        top:calc((var(--stage-h, 100svh) - min(var(--stage-h, 100svh), calc(var(--stage-w, 100vw) * 9 / 16))) / 2
+                 + max(10px, env(safe-area-inset-top, 0px)));
+        left:50%; transform:translateX(-50%);
       }
       body.stage .toolbar .tbtn{ display:none; }
       body.stage .toolbar #btnPause, body.stage .toolbar #btnRestart, body.stage .toolbar #btnFullscreen{
-        display:block; min-height:48px; padding:5px 10px; font-size:15px;
+        display:block; min-height:40px; line-height:1.15;
+        padding:4px clamp(7px, calc(var(--stage-w, 100vw) * .014), 11px);
+        font-size:var(--tb-fs);
         background:rgba(255,250,240,.93); border-radius:999px; white-space:nowrap;
       }
-      /* Rótulos compactos no palco do celular: a fileira do topo
-         (energia · botões · placar) precisa caber sem se cobrir. */
-      body.stage .toolbar #btnRestart{ font-size:0; padding:4px 8px; line-height:1.15; }
-      body.stage .toolbar #btnRestart::after{ content:"↻\A Recomeçar"; white-space:pre-line; font-size:12.5px; }
-      body.stage .toolbar #btnFullscreen{ font-size:0; padding:4px 8px; }
-      body.stage .toolbar #btnFullscreen::after{ content:"⛶ Sair"; font-size:14.5px; }
-      body.stage.fs .toolbar #btnFullscreen{ font-size:15px; padding:5px 14px; }
-      body.stage.fs .toolbar #btnFullscreen::after{ content:none; }
+      body.stage .toolbar #btnRestart{ font-size:0; }
+      body.stage .toolbar #btnRestart::after{ content:"↻ Recomeçar"; font-size:var(--tb-fs); }
+      body.stage .toolbar #btnFullscreen{ font-size:0; }
+      body.stage .toolbar #btnFullscreen::after{ content:"⛶ Sair"; font-size:var(--tb-fs); }
       @media (min-width:1025px){
         body.stage .energy-hud{ width:min(320px, 40%); }
         body.stage .energy-hud .elabel{ display:inline; }
-        body.stage .toolbar #btnRestart{ font-size:0; padding:6px 14px; }
-        body.stage .toolbar #btnRestart::after{ content:"↻ Recomeçar"; white-space:normal; font-size:15.5px; }
-        body.stage .toolbar #btnPause{ font-size:15.5px; padding:6px 14px; }
-        body.stage .toolbar #btnFullscreen{ font-size:15.5px; padding:6px 14px; }
-        body.stage .toolbar #btnFullscreen::after{ content:none; }
+        body.stage .toolbar{ --tb-fs:15.5px; }
+        body.stage .toolbar #btnPause, body.stage .toolbar #btnRestart, body.stage .toolbar #btnFullscreen{
+          min-height:42px; padding:6px 14px;
+        }
       }
       /* Tela cheia limpa: sem instruções no topo (objetivo) e sem a
          faixa preta de mensagens embaixo. O que importa continua no
@@ -505,16 +535,26 @@
                 calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 10px)
                 max(10px, env(safe-area-inset-left, 0px));
       }
-      body.stage .controls .group{ flex:none; gap:10px; pointer-events:auto; }
+      body.stage .controls .group{ flex:none; gap:8px; pointer-events:auto; }
       body.stage .hintcard{ display:none; }
+      /* Botões de ação um pouquinho menores no palco (pedido do
+         Anderson: ~17% menos largura/altura que os 110x92 de antes,
+         círculo 56→46), ainda grandes para dedos idosos/crianças.
+         A largura segue o palco (--stage-w), não a viewport: no
+         palco girado a viewport é a do celular em pé e enganava. */
       body.stage .cbtn{
-        flex:none; width:clamp(82px, 12.5vw, 110px); min-height:92px; font-size:14px;
+        flex:none; width:clamp(70px, calc(var(--stage-w, 100vw) * .10), 92px);
+        min-height:76px; font-size:clamp(11.5px, calc(var(--stage-w, 100vw) * .014), 13px);
+        letter-spacing:.2px; gap:4px; border-radius:17px;
         background:linear-gradient(180deg, rgba(255,250,240,.95), rgba(247,232,200,.95));
       }
-      body.stage .cbtn .circ{ width:56px; height:56px; font-size:27px; }
+      body.stage .cbtn .circ{ width:46px; height:46px; font-size:22px; }
+      /* Palco girado (celular em pé): a referência é a altura do
+         palco, que é a largura da tela em pé. */
+      body.stage.rot .cbtn{ width:clamp(66px, calc(var(--stage-h, 100svh) * .17), 72px); min-height:72px; }
       body.stage .nextbanner{
         position:absolute; z-index:32; margin:0; left:50%; transform:translateX(-50%);
-        bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 158px);
+        bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 132px);
         width:max-content; max-width:92vw;
       }
       body.stage .nextbanner .bigbtn{ width:auto; max-width:92vw; min-height:56px; font-size:20px; padding:10px 26px; }
@@ -1098,6 +1138,45 @@ bindHold(document.getElementById('btnLeft'),  function(){ keys.left = true; },  
 bindHold(document.getElementById('btnRight'), function(){ keys.right = true; }, function(){ keys.right = false; });
 bindHold(document.getElementById('btnJump'),  function(){ wantJump = true; });
 bindHold(document.getElementById('btnBark'),  function(){ wantBark = true; });
+
+/* iPhone/Safari: tocar rápido nos botões não pode maximizar a
+   tela (zoom de toque duplo/pinça) nem abrir copiar/colar.
+   O CSS (touch-action/user-select/callout) resolve a maior parte;
+   aqui ficam as travas que o Safari só respeita via JS, sempre
+   restritas à área do jogo/palco — fora dela, rolagem, pinça e
+   seleção da página continuam normais. Nada disto cancela os
+   pointer events dos botões: segurar DIREITA e tocar PULAR/LATIR
+   ao mesmo tempo continua funcionando (prevenir o touchmove de
+   dois dedos impede justamente o navegador de roubar o gesto e
+   cancelar os toques segurados). */
+(function(){
+  function inGameArea(e){
+    var t = e.target;
+    return !!(t && t.closest && t.closest('.frame, .controls, .toolbar, .nextbanner'));
+  }
+  function inStage(){ return document.body.classList.contains('stage'); }
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function(type){
+    document.addEventListener(type, function(e){
+      if(inStage() || inGameArea(e)) e.preventDefault();
+    }, { passive:false });
+  });
+  document.addEventListener('touchmove', function(e){
+    var t = e.target;
+    var onHold = !!(t && t.closest && t.closest('.cbtn, canvas#game'));
+    if(onHold || (e.touches && e.touches.length > 1 && (inStage() || inGameArea(e)))){
+      e.preventDefault();
+    }
+  }, { passive:false });
+  document.addEventListener('dblclick', function(e){
+    if(inStage() || inGameArea(e)) e.preventDefault();
+  });
+  document.addEventListener('contextmenu', function(e){
+    if(inGameArea(e)) e.preventDefault();
+  });
+  document.addEventListener('selectstart', function(e){
+    if(inGameArea(e)) e.preventDefault();
+  });
+})();
 window.addEventListener('keydown', function(e){
   if(e.code==='Enter' && typeof state !== 'undefined' && state==='leveldone'){ document.getElementById('btnNext').click(); return; }
   if(e.code==='Enter' && typeof state !== 'undefined' && state==='final'){ document.getElementById('btnAgain').click(); return; }
