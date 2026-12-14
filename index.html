@@ -9,7 +9,18 @@
          restritos à área do jogo. -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
+    <!-- Cor das barras do Safari combinando com o ceu do jogo: se as
+         barras estiverem visiveis, elas nao viram uma faixa estranha. -->
+    <meta name="theme-color" content="#53b7f0" />
+    <!-- Tela cheia de verdade no iPhone: o Safari nao deixa a pagina
+         esconder as barras por codigo nem tem fullscreen de elemento,
+         mas abrindo pelo icone da Tela de Inicio (Compartilhar >
+         Adicionar a Tela de Inicio) o jogo abre sem barra nenhuma. -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Molly" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2353b7f0'/%3E%3Ctext x='50' y='72' font-size='58' text-anchor='middle'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E" />
     <title>Molly quer passear</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -481,11 +492,43 @@
          sem depender da rolagem da pagina nem sobrar faixa em
          volta. Dentro do Muse (iframe mais alto que a tela) a
          classe .nat nao entra e o comportamento antigo continua. */
-      body.stage.nat{ overflow:hidden; }
+      /* A pagina PRECISA continuar rolavel no Safari deitado: e a
+         rolagem que faz o Safari recolher as barras de endereco e
+         abas. Com overflow:hidden (versao anterior) nao havia o que
+         rolar, as barras nunca recolhiam e comiam ~100px de altura
+         para sempre. Agora o documento fica 170px mais alto que a
+         area visivel (a "pista" de rolagem): o palco continua fixo
+         preenchendo a area visivel, deslizar para cima no ceu do
+         jogo rola a pagina, o Safari recolhe as barras, a area
+         visivel cresce e o palco cresce junto (visualViewport no
+         JS). Nenhum controle sai da tela no caminho. */
+      body.stage.nat{
+        overscroll-behavior:auto;
+        min-height:calc(var(--stage-h, 100svh) + 170px);
+      }
       body.stage.nat .wrap{
         position:fixed; inset:0; margin:0 !important;
         width:var(--stage-w, 100vw); height:var(--stage-h, 100svh);
       }
+      /* Deslizar no ceu/cenario rola a pagina (recolhe as barras);
+         os botoes de acao continuam touch-action:none, entao segurar
+         DIREITA e tocar PULAR nao rola nada. */
+      body.stage.nat canvas#game{ touch-action:pan-y; }
+      /* Sem barras para recolher (fullscreen real ou icone da Tela
+         de Inicio): sem pista de rolagem, palco travado. */
+      body.stage.fs, body.stage.standalone{ overflow:hidden; min-height:0; }
+      /* Aviso curtinho, so quando as barras do Safari estao comendo
+         altura: ensina o gesto que recolhe as barras. */
+      .chromehint{
+        position:absolute; z-index:33; left:50%; transform:translateX(-50%);
+        bottom:calc(max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)) + 96px);
+        max-width:92%; width:max-content; text-align:center; pointer-events:none;
+        background:rgba(38,28,16,.82); color:#fff3d6; font-weight:800;
+        font-size:clamp(13px, calc(var(--stage-w, 100vw) * .02), 16px); line-height:1.25;
+        padding:7px 16px; border-radius:999px; border:2px solid rgba(255,243,214,.85);
+        box-shadow:0 3px 10px rgba(30,18,4,.35);
+      }
+      .chromehint[hidden]{ display:none; }
       body.stage canvas#game{ width:100%; height:100%; }
       body.stage .energy-hud{ top:max(10px, env(safe-area-inset-top, 0px)); left:max(10px, env(safe-area-inset-left, 0px)); width:min(185px, calc(var(--stage-w, 100vw) * .26)); font-size:clamp(13px, calc(var(--stage-w, 100vw) * .024), 17px); }
       body.stage .energy-hud .elabel{ display:none; }
@@ -608,6 +651,7 @@
           <span aria-hidden="true">🏆</span><span>Placar</span>
           <span class="score-num" id="scoreNum">0</span>
         </div>
+        <div class="chromehint" id="chromeHint" hidden>⬆️ Deslize para cima no céu para esconder as barras do Safari</div>
 
         <div class="overlay" id="ovTitle">
           <div class="card">
@@ -625,6 +669,7 @@
               ⬆️ <b>Pular:</b> botão laranja ou tecla de espaço<br />
               🔊 <b>Latir:</b> botão vermelho — espanta o cachorrão e as calopsitas!<br />
               📱 <b>Jogo grande:</b> ao tocar em <b>▶ JOGAR</b>, o jogo já abre deitado ocupando a tela toda — é só virar o celular de lado, com os botões grandes nas laterais! Para voltar ao modo em pé, toque em <b>⛶ Sair</b> no topo.<br />
+              <span id="pwaHint">🏠 <b>Sem as barras do Safari:</b> toque em <b>Compartilhar ⬆️</b> e depois em <b>Adicionar à Tela de Início</b>. Abrindo pelo ícone da Molly, o jogo ocupa a tela todinha!<br /></span>
               ⚡ <b>Energia:</b> andar gasta energia. <b>Encoste nas amiguinhas</b> (Maia, Cacau, Bacon, Meg, Cora e Nina) para recarregar com carinho — biscoitos também ajudam. Se a energia acabar, a Molly tira uma soneca e acorda descansada. 💤<br />
               🏆 <b>Placar</b> (canto superior direito): 🍪 biscoito <b>+100</b> · 🦴 ossinho e 🗝️ chave <b>+250</b> · 🚩 checkpoint <b>+50</b> · 🐶 espantar o cachorrão ou a calopsita <b>+300</b> · ❤️ cada coração que sobrar no fim da fase <b>+50</b>.
             </div>
@@ -837,6 +882,22 @@ document.querySelectorAll('img[data-sprite]').forEach(function(el){
   var d = SPRITE_DATA[el.getAttribute('data-sprite')];
   if(d) el.src = d;
 });
+/* Icone da Tela de Inicio = a propria Molly embutida (sem arquivo
+   externo). Abrindo por ele, o iPhone mostra o jogo sem as barras
+   do Safari (apple-mobile-web-app-capable no cabecalho). */
+try{
+  var touchIcon = document.createElement('link');
+  touchIcon.rel = 'apple-touch-icon';
+  touchIcon.href = SPRITE_DATA['molly-front.png'];
+  document.head.appendChild(touchIcon);
+}catch(e){}
+try{
+  if(navigator.standalone === true ||
+     window.matchMedia('(display-mode: standalone)').matches){
+    var ph = document.getElementById('pwaHint');
+    if(ph) ph.style.display = 'none';
+  }
+}catch(e){}
 var SPRITES = {};
 function loadSprite(name, file, face){
   var im = new Image();
@@ -1162,8 +1223,16 @@ bindHold(document.getElementById('btnBark'),  function(){ wantBark = true; });
   });
   document.addEventListener('touchmove', function(e){
     var t = e.target;
-    var onHold = !!(t && t.closest && t.closest('.cbtn, canvas#game'));
-    if(onHold || (e.touches && e.touches.length > 1 && (inStage() || inGameArea(e)))){
+    var onButton = !!(t && t.closest && t.closest('.cbtn'));
+    var onCanvas = !!(t && t.closest && t.closest('canvas#game'));
+    /* Um dedo deslizando no cenario, com o celular deitado no
+       navegador, e a rolagem que recolhe as barras do Safari:
+       nao cancelar. Botoes segurados e gestos de dois dedos
+       continuam travados, entao nada rouba DIREITA + PULAR. */
+    var scrollGesture = onCanvas && document.body.classList.contains('nat') &&
+                        e.touches && e.touches.length === 1;
+    if(onButton || (onCanvas && !scrollGesture) ||
+       (e.touches && e.touches.length > 1 && (inStage() || inGameArea(e)))){
       e.preventDefault();
     }
   }, { passive:false });
@@ -3779,6 +3848,56 @@ $('wtClear').addEventListener('click', function(){
       na mao: se a pagina nao girou, o jogo gira 90 graus dentro da
       tela e preenche a horizontal do mesmo jeito. */
 var stageMQ = window.matchMedia('(orientation: landscape) and (max-width: 1024px) and (pointer: coarse), (orientation: landscape) and (max-height: 600px)');
+function fsElement(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+function isStandalone(){
+  try{
+    return navigator.standalone === true ||
+           window.matchMedia('(display-mode: standalone)').matches;
+  }catch(e){ return false; }
+}
+var lastStageDims = null;
+var chromeHintTimer = null;
+function safariBarsEatingHeight(){
+  /* Barras do Safari visiveis = area visivel bem menor que a altura
+     fisica do celular deitado. So em celular (lado curto <= 500):
+     em tablet/computador quem resolve e o fullscreen de verdade. */
+  if(!document.body.classList.contains('nat')) return false;
+  if(fsElement() || isStandalone() || !lastStageDims) return false;
+  var sd = screenSides();
+  return sd.short <= 500 && lastStageDims.h < sd.short * 0.92;
+}
+function hideChromeHint(){
+  if(chromeHintTimer){ clearTimeout(chromeHintTimer); chromeHintTimer = null; }
+  var h = $('chromeHint'); if(h) h.hidden = true;
+}
+function scheduleChromeCollapse(){
+  /* Tenta recolher as barras do Safari ao entrar no palco deitado
+     (JOGAR, botao grande ou virar o celular): a pagina tem uma
+     pista de rolagem de 170px e rolar ate o fim e o gesto que o
+     Safari reconhece. Honestidade: o iPhone nao garante recolher
+     por codigo (fullscreen de elemento nao existe nele); se as
+     barras ficarem, aparece o aviso do gesto manual (deslizar
+     para cima no ceu) e o jogo segue preenchendo toda a area
+     visivel, sem margem e sem encolher. So chamado na entrada/
+     virada, nunca em toda rolagem: nao briga com quem deslizar
+     para baixo de proposito. */
+  if(!isCoarse() || fsElement() || isStandalone()) return;
+  [0, 140, 420].forEach(function(delay){
+    setTimeout(function(){
+      if(document.body.classList.contains('nat') && !fsElement()){
+        try{ window.scrollTo(0, 170); }catch(e){}
+      }
+    }, delay);
+  });
+  if(chromeHintTimer) clearTimeout(chromeHintTimer);
+  chromeHintTimer = setTimeout(function(){
+    chromeHintTimer = null;
+    if(safariBarsEatingHeight()){
+      var h = $('chromeHint'); if(h) h.hidden = false;
+      chromeHintTimer = setTimeout(hideChromeHint, 6000);
+    }
+  }, 950);
+}
 var manualStage = false;   /* ligado pelo botao grande */
 var suppressAuto = false;  /* saiu na mao com o celular deitado: nao religa sozinho */
 function isCoarse(){ return window.matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window); }
@@ -3793,7 +3912,7 @@ function deviceLandscape(){
   return false;
 }
 function autoStageOn(){
-  if(document.fullscreenElement) return true;
+  if(fsElement()) return true;
   if(stageMQ.matches) return true;
   var sd = screenSides();
   return isCoarse() && deviceLandscape() && sd.short <= 900 && window.innerWidth <= 1200;
@@ -3802,7 +3921,7 @@ function stageRotated(){
   /* Gira o jogo dentro da tela quando o palco foi ligado na mao e a
      pagina continua em pe (aplicativo que nao gira, ou trava de
      rotacao): a pessoa vira o celular e joga na horizontal. */
-  return manualStage && !document.fullscreenElement && isCoarse() &&
+  return manualStage && !fsElement() && isCoarse() &&
          !deviceLandscape() && screenSides().short <= 900;
 }
 function fitStage(){
@@ -3817,7 +3936,7 @@ function fitStage(){
   var visH = (vv && vv.height) ? vv.height : vh;
   var hostTall = vh > sd.long * 1.15; /* iframe mais alto que a tela */
   var w, h;
-  if(document.fullscreenElement){ w = visW; h = visH; }
+  if(fsElement()){ w = visW; h = visH; }
   else if(stageRotated()){
     /* Deitado na mao: a largura do palco e a altura visivel da tela
        em pe (descontadas as barras do aplicativo) e a altura do
@@ -3862,7 +3981,9 @@ function syncStage(){
   if(!deviceLandscape()) suppressAuto = false;
   var on = manualStage || (!suppressAuto && autoStageOn());
   var was = document.body.classList.contains('stage');
+  var wasNat = document.body.classList.contains('nat');
   var dims = fitStage();
+  lastStageDims = dims;
   var rot = on && stageRotated();
   document.body.classList.toggle('stage', on);
   document.body.classList.toggle('rot', rot);
@@ -3871,8 +3992,17 @@ function syncStage(){
      visivel. Ao voltar para em pe com o palco ligado, .rot volta
      sozinho e o jogo continua grande, girado. */
   document.body.classList.toggle('nat', on && !rot && !dims.hostTall);
-  document.body.classList.toggle('fs', !!document.fullscreenElement);
+  document.body.classList.toggle('fs', !!fsElement());
+  document.body.classList.toggle('standalone', isStandalone());
   applyViewWidth(on, dims);
+  /* Voltou para em pe: a rolagem da pista (que recolhia as barras
+     deitado) nao pode deslocar o palco girado. */
+  if(wasNat && rot){ try{ window.scrollTo(0, 0); }catch(e){} }
+  /* Barras recolheram (area visivel cresceu) ou saiu do palco:
+     o aviso do gesto some sozinho. */
+  if(!on || (document.body.classList.contains('nat') && !safariBarsEatingHeight())){
+    var ch = $('chromeHint'); if(ch && !ch.hidden) hideChromeHint();
+  }
   if(on && !was){
     if(msgTimer <= 0 && hintOverride) $('msg').textContent = hintOverride;
   }
@@ -3905,57 +4035,90 @@ function enterManualStage(anchorY){
   manualStage = true;
   suppressAuto = false;
   syncStage();
-  try{ $('wrap').scrollIntoView({ block: 'start' }); }catch(e){}
+  if(document.body.classList.contains('nat')){
+    scheduleChromeCollapse();
+  } else {
+    try{ $('wrap').scrollIntoView({ block: 'start' }); }catch(e){}
+  }
   say('Jogo grande! Vire o celular de lado 📱↔️', 5);
 }
 function exitStage(){
   manualStage = false;
-  if(autoStageOn() && !document.fullscreenElement) suppressAuto = true;
-  if(document.fullscreenElement && document.exitFullscreen){
-    try{ document.exitFullscreen(); }catch(e){}
+  hideChromeHint();
+  if(autoStageOn() && !fsElement()) suppressAuto = true;
+  if(fsElement()){
+    try{
+      if(document.exitFullscreen) document.exitFullscreen();
+      else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+    }catch(e){}
   }
   syncStage();
   try{ $('gameFrame').scrollIntoView({ block: 'center' }); }catch(e){}
 }
+function tryRealFullscreen(anchorY, fallback){
+  /* Tela cheia de verdade onde o aparelho permite (computador,
+     Android, iPad). No iPhone Safari nao existe fullscreen de
+     elemento para paginas: req vem vazio e quem assume e o palco
+     deitado + recolhimento das barras (scheduleChromeCollapse)
+     ou o icone da Tela de Inicio. Retorna true se tentou. */
+  var el = $('wrap');
+  var req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if(!req || fsElement() || isStandalone()) return false;
+  /* Em pe num celular pequeno, fullscreen sem travar deitado nao
+     amplia nada: so tenta se der para travar a orientacao, senao
+     o palco girado na mao e maior. */
+  var portraitPhone = isCoarse() && !deviceLandscape() && screenSides().short <= 900;
+  if(portraitPhone && !(screen.orientation && screen.orientation.lock)) return false;
+  try{
+    var pr = req.call(el, { navigationUI: 'hide' });
+    var done = function(){
+      syncStage();
+      if(portraitPhone){
+        var giraNaMao = function(){
+          try{
+            if(document.exitFullscreen) document.exitFullscreen();
+            else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+          }catch(e){}
+          enterManualStage(anchorY);
+        };
+        try{
+          var lp = screen.orientation.lock('landscape');
+          if(lp && lp.catch) lp.catch(giraNaMao);
+        }catch(e){ giraNaMao(); }
+      }
+    };
+    if(pr && pr.then) pr.then(done).catch(function(){ if(fallback) fallback(); });
+    else done();
+    return true;
+  }catch(e){
+    /* Alguns navegadores recusam as opcoes: tenta sem elas. */
+    try{
+      var pr2 = req.call(el);
+      if(pr2 && pr2.then) pr2.then(function(){ syncStage(); })
+                              .catch(function(){ if(fallback) fallback(); });
+      else syncStage();
+      return true;
+    }catch(e2){ return false; }
+  }
+}
 function toggleStage(anchorY){
   audio();
   if(document.body.classList.contains('stage')){ exitStage(); return; }
-  var el = $('wrap');
-  var req = el.requestFullscreen || el.webkitRequestFullscreen;
-  /* Tela cheia de verdade onde o aparelho permite (computador,
-     Android, iPad). No iPhone ela nao existe para paginas: ai o
-     palco manual deitado faz o mesmo efeito. */
-  if(req && !stageRotated()){
-    try{
-      var pr = req.call(el);
-      var done = function(){
-        syncStage();
-        /* Tela cheia em pe nao amplia nada: tenta travar deitado e,
-           se o aparelho nao deixar, sai e usa o palco girado. */
-        if(isCoarse() && !deviceLandscape() && screenSides().short <= 900){
-          var giraNaMao = function(){
-            if(document.exitFullscreen){ try{ document.exitFullscreen(); }catch(e){} }
-            enterManualStage(anchorY);
-          };
-          try{
-            if(screen.orientation && screen.orientation.lock){
-              var lp = screen.orientation.lock('landscape');
-              if(lp && lp.catch) lp.catch(giraNaMao);
-            } else giraNaMao();
-          }catch(e){ giraNaMao(); }
-        }
-      };
-      if(pr && pr.then) pr.then(done).catch(function(){ enterManualStage(anchorY); });
-      else done();
-      return;
-    }catch(e){ /* cai para o palco manual */ }
-  }
+  if(tryRealFullscreen(anchorY, function(){ enterManualStage(anchorY); })) return;
   enterManualStage(anchorY);
 }
 function enterStageForPlay(anchorY){
-  /* Comecar a jogar abre direto na horizontal. Se o celular ja esta
-     deitado e o palco ja esta ligado, nao desliga nada: so mantem. */
-  if(document.body.classList.contains('stage')){ syncStage(); return; }
+  /* Comecar a jogar abre direto na horizontal e o mais cheia
+     possivel: fullscreen real onde existe; no iPhone, palco
+     deitado tentando recolher as barras do Safari. Se o celular
+     ja esta deitado com o palco ligado, nao desliga nada. */
+  if(fsElement() || isStandalone()){ syncStage(); return; }
+  if(document.body.classList.contains('stage')){
+    syncStage();
+    var keep = function(){ syncStage(); scheduleChromeCollapse(); };
+    if(!tryRealFullscreen(anchorY, keep)) scheduleChromeCollapse();
+    return;
+  }
   toggleStage(anchorY);
 }
 if(stageMQ.addEventListener) stageMQ.addEventListener('change', syncStage);
@@ -3968,15 +4131,20 @@ window.addEventListener('resize', syncStage);
 window.addEventListener('orientationchange', function(){
   /* Recalcula ja (sem um instante de palco no tamanho antigo) e
      de novo depois que o Safari assenta as barras na nova
-     orientacao: a troca em pe <-> deitado fica continua. */
+     orientacao: a troca em pe <-> deitado fica continua. Chegou
+     deitado com o jogo no palco: tenta recolher as barras. */
   syncStage();
   setTimeout(syncStage, 60); setTimeout(syncStage, 350); setTimeout(syncStage, 800);
+  if(deviceLandscape() && document.body.classList.contains('stage')){
+    scheduleChromeCollapse();
+  }
 });
 if(window.visualViewport){
   window.visualViewport.addEventListener('resize', syncStage);
   window.visualViewport.addEventListener('scroll', syncStage);
 }
 document.addEventListener('fullscreenchange', syncStage);
+document.addEventListener('webkitfullscreenchange', syncStage);
 $('btnFullscreen').addEventListener('click', function(){ toggleStage(); });
 $('btnBigStage').addEventListener('click', function(){ toggleStage(); });
 loadLevel(0);
