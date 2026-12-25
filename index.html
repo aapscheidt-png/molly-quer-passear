@@ -676,7 +676,7 @@
               📱 <b>Jogo grande:</b> ao tocar em <b>▶ JOGAR</b>, o jogo já abre deitado ocupando a tela toda — é só virar o celular de lado, com os botões grandes nas laterais! Para voltar ao modo em pé, toque em <b>⛶ Sair</b> no topo.<br />
               <span id="pwaHint">🏠 <b>Sem as barras do Safari:</b> toque em <b>Compartilhar ⬆️</b> e depois em <b>Adicionar à Tela de Início</b>. Abrindo pelo ícone da Molly, o jogo ocupa a tela todinha!<br /></span>
               ⚡ <b>Energia:</b> andar gasta energia. <b>Encoste nas amiguinhas</b> (Maia, Cacau, Bacon, Meg, Cora e Nina) para recarregar com carinho — biscoitos também ajudam. Se a energia acabar, a Molly tira uma soneca e acorda descansada. 💤<br />
-              🏆 <b>Placar</b> (canto superior direito): 🍪 biscoito <b>+100</b> · 🦴 ossinho e 🗝️ chave <b>+250</b> · 🚩 checkpoint <b>+50</b> · 🐶 espantar o cachorrão, a calopsita ou o gato da vitrine <b>+300</b> · ❤️ cada coração que sobrar no fim da fase <b>+50</b>.
+              🏆 <b>Placar</b> (canto superior direito): 🍪 biscoito <b>+100</b> · 🦴 ossinho e 🗝️ chave <b>+250</b> · 🚩 checkpoint <b>+50</b> · 🐶 espantar o cachorrão, a calopsita ou o gato da vitrine <b>+300</b> · ⭐ estrelinha <b>+150</b> · 🤫 passar quietinha pela Maia <b>+300</b> · ❤️ cada coração que sobrar no fim da fase <b>+50</b>.
             </div>
             <div class="lvlrow" role="group" aria-label="Escolher uma fase">
               <button class="lvlbtn" data-lvl="0">🌳 Pracinha</button>
@@ -685,9 +685,10 @@
               <button class="lvlbtn" data-lvl="3">🌻 Sítio da Vovó</button>
               <button class="lvlbtn" data-lvl="4">🛁 Dia de Banho</button>
               <button class="lvlbtn" data-lvl="5">🛍️ Shopping Pet</button>
-              <button class="lvlbtn" data-lvl="6">🌅 Volta pra Casa</button>
+              <button class="lvlbtn" data-lvl="6">🌙 Noite na Pracinha</button>
+              <button class="lvlbtn" data-lvl="7">🌅 Volta pra Casa</button>
             </div>
-            <p class="small">Pegue todos os biscoitos, ache o ossinho e chegue ao carrinho de pipoca da saída em cada fase 🍿. No sítio da vovó, passeie com a Meg, coma a carninha do Tio Jean e passe por ele, espante os patos para o laguinho, pule nas pedras e fuja do abraço da Titia Samara! Depois, no Dia de Banho, a Molly volta suja de terra e foge do Papai e da Mamãe pela sala até a banheira de espuma! Limpinha, ela passeia no Shopping Pet com a Mamãe: escolhe um brinquedo, prova a roupinha rosa e espanta o gato da vitrine latindo!</p>
+            <p class="small">Pegue todos os biscoitos, ache o ossinho e chegue ao carrinho de pipoca da saída em cada fase 🍿. No sítio da vovó, passeie com a Meg, coma a carninha do Tio Jean e passe por ele, espante os patos para o laguinho, pule nas pedras e fuja do abraço da Titia Samara! Depois, no Dia de Banho, a Molly volta suja de terra e foge do Papai e da Mamãe pela sala até a banheira de espuma! Limpinha, ela passeia no Shopping Pet com a Mamãe: escolhe um brinquedo, prova a roupinha rosa e espanta o gato da vitrine latindo! À noite, ela volta à pracinha com o Vovô e a lanterna dele: coleta 5 estrelinhas, passa quietinha pela Maia dormindo no banco e segue a luz pelo caminho de pedrinhas! 🌙</p>
           </div>
         </div>
 
@@ -794,7 +795,8 @@
           <button class="lvlbtn phasebtn" data-lvl="3">4 · Sítio da Vovó</button>
           <button class="lvlbtn phasebtn" data-lvl="4">5 · Dia de Banho</button>
           <button class="lvlbtn phasebtn" data-lvl="5">6 · Shopping Pet</button>
-          <button class="lvlbtn phasebtn" data-lvl="6">7 · Volta pra Casa</button>
+          <button class="lvlbtn phasebtn" data-lvl="6">7 · Noite na Pracinha</button>
+          <button class="lvlbtn phasebtn" data-lvl="7">8 · Volta pra Casa</button>
         </div>
       </div>
       <p class="keys-help">No computador: use as <b>setas ← →</b> para andar, <b>espaço</b> para pular e a tecla <b>L</b> para latir.</p>
@@ -1399,6 +1401,8 @@ var TRACKS = {
             bass:[147,0,220,0, 165,0,220,0, 131,0,196,0, 165,0,196,0, 147,0,220,0, 175,0,220,0, 131,0,165,0, 147,0,110,0] },
   shopping:{ tempo:285, mel:[659,784,880,784, 1046,880,784,659, 587,659,784,880, 784,659,587,0, 659,784,880,988, 1046,988,880,784, 880,784,659,587, 659,0,784,0],
              bass:[131,0,196,0, 175,0,196,0, 147,0,220,0, 196,0,147,0, 131,0,196,0, 175,0,220,0, 147,0,196,0, 131,0,98,0] },
+  noite:  { tempo:430, mel:[392,0,523,0, 659,0,587,523, 440,0,523,0, 392,0,0,0, 392,0,523,0, 784,0,659,587, 523,0,440,0, 392,0,0,0],
+            bass:[98,0,0,147, 110,0,0,165, 87,0,0,131, 98,0,0,0, 98,0,0,147, 110,0,0,165, 87,0,0,131, 98,0,0,0] },
   sunset: { tempo:400, mel:[440,0,523,0, 659,0,523,440, 349,0,440,523, 587,0,523,0, 440,0,523,659, 880,0,784,659, 587,523,440,0, 392,0,440,0],
             bass:[110,0,0,165, 87,0,0,131, 98,0,0,147, 110,0,0,165, 110,0,0,165, 87,0,0,131, 98,0,82,0, 110,0,0,0] }
 };
@@ -1418,6 +1422,8 @@ function startMusic(){
     if(theme==='forest' && Math.random() < 0.10) noiseHit(0.7, 0.006, 900, 'bandpass', 0, 'music'); /* riacho */
     if(theme==='shopping' && Math.random() < 0.045){ tone(2093,0.28,'sine',0.008,0,null,'music'); tone(2637,0.22,'sine',0.006,0.09,null,'music'); } /* sininho da loja */
     if(theme==='sunset' && Math.random() < 0.16){ tone(4200,0.05,'sine',0.006,0,null,'music'); tone(4200,0.05,'sine',0.006,0.09,null,'music'); } /* grilos */
+    if(theme==='noite' && Math.random() < 0.14){ tone(4400,0.05,'sine',0.005,0,null,'music'); tone(4400,0.05,'sine',0.005,0.09,null,'music'); } /* grilos da noite */
+    if(theme==='noite' && Math.random() < 0.012){ tone(392,0.32,'sine',0.012,0,349,'music'); tone(392,0.4,'sine',0.01,0.42,330,'music'); } /* corujinha longe */
     musicStep++;
   }, 330);
 }
@@ -1637,6 +1643,27 @@ var LEVELS = [
     objective:{ biscuits:true, toy:true, outfit:true, cat:true }
   },
   {
+    name:'Fase 7: Noite na Pracinha', theme:'noite', world:2480,
+    hint:'Segue a luz da lanterna do Vovô! 🏮🌙',
+    msg:'Noite na pracinha! A lua cheia, as lanternas acesas e o Vovô com a lanterna guiando o caminho de pedrinhas. Colete as 5 estrelinhas e passe quietinha pela Maia dormindo no banco — sem latir perto dela! 🌙⭐',
+    /* O caminho conta a historia nesta ordem: entrada sob a lua com
+       o Vovô e a lanterna -> fonte iluminada -> banco da Maia
+       dormindo (passar quietinha) -> coreto com luzinhas -> caminho
+       de pedrinhas ate o carrinho de pipoca. Fase calma: sem
+       inimigos, sem buracos, ninguem bloqueia a rota. */
+    plats:[ P(0,214,2480),
+            P(280,162,150), P(600,156,150), P(920,162,150),
+            P(1560,156,150), P(1880,162,150), P(2140,156,140) ],
+    biscuits:[[165,190],[340,134],[520,190],[665,128],[840,190],[985,134],[1180,190],[1625,128],[1945,134],[2205,128]],
+    stars:[[430,166],[760,160],[1085,166],[1720,166],[2050,160]],
+    bones:[], keys:[],
+    puddles:[],
+    checkpoint: 1120,
+    npcs:[], enemies:[],
+    gate:{x:2348},
+    objective:{ biscuits:true, stars:true, maia:true, lantern:true }
+  },
+  {
     name:'Fase Final: De Volta para Casa', theme:'sunset', world:1240,
     hint:'A família está esperando na porta de casa!',
     msg:'O sol está se pondo... Ande com calma até em casa. A família espera!',
@@ -1661,7 +1688,7 @@ var molly, camX = 0, items = [], enemies = [], particles = [], floaters = [];
 var hearts, energy, score, totalScore = 0, elapsed = 0, lastTick = 0;
 /* Escala do Placar (canto superior direito da tela do jogo): cada item
    recolhido soma na hora, com o valor flutuando sobre a Molly. */
-var POINTS = { biscuit:100, bone:250, key:250, checkpoint:50, scare:300, heartBonus:50 };
+var POINTS = { biscuit:100, bone:250, key:250, checkpoint:50, scare:300, heartBonus:50, star:150, quiet:300 };
 /* Totais no inicio da fase atual: recomecar a fase volta o placar para
    ca, sem contar os mesmos itens duas vezes. */
 var totalsAtStart = { score:0, biscuits:0, bones:0 };
@@ -1672,6 +1699,7 @@ var respawnX = 30, checkpointHit = false, gateOpen = false, barkTimer = 0, barkC
 var sitio = null; /* patos, carne do Tio Jean e abraco da Titia Samara (fase 4) */
 var banho = null; /* Papai com a toalha, Mamae com petisco, sabao e banheira (fase 5) */
 var shopping = null; /* Mamae companheira, brinquedo, roupinha e gato (fase 6) */
+var noite = null; /* Vovo com a lanterna, estrelinhas e Maia dormindo (fase 7) */
 var msgTimer = 0;
 var shake = 0, flash = 0; /* tremidinha e brilho gentis nos impactos */
 var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1702,6 +1730,9 @@ function objectiveHTML(){
   if(o.toy) parts.push('<span class="item '+((shopping && shopping.toy)?'done':'')+'">🧸 escolher um brinquedo</span>');
   if(o.outfit) parts.push('<span class="item '+((shopping && shopping.outfit)?'done':'')+'">👗 provar a roupinha e desfilar</span>');
   if(o.cat) parts.push('<span class="item '+((shopping && shopping.catDone)?'done':'')+'">🐱 espantar o gato da vitrine latindo</span>');
+  if(o.stars) parts.push('<span class="item '+((noite && noite.starsGot>=noite.stars.length)?'done':'')+'">⭐ '+(noite?noite.starsGot:0)+'/'+(noite?noite.stars.length:5)+' estrelinhas</span>');
+  if(o.maia) parts.push('<span class="item '+((noite && noite.maia.passed)?'done':'')+'">🤫 passar pela Maia dormindo sem acordar</span>');
+  if(o.lantern) parts.push('<span class="item '+((noite && noite.lantern)?'done':'')+'">🏮 seguir a luz do Vovô</span>');
   if(o.home) parts.push('<span class="item">🏠 chegar em casa</span>');
   else if(o.toy) parts.push('<span class="item">🛍️ passar no caixa com a Mamãe</span>');
   else if(!o.bath) parts.push('<span class="item">🍿 chegar ao carrinho de pipoca</span>');
@@ -1720,7 +1751,7 @@ function updatePhaseButtons(){
   document.querySelectorAll('.phasebtn').forEach(function(b){
     var i = parseInt(b.getAttribute('data-lvl'), 10);
     b.className = 'lvlbtn phasebtn' + (i === levelIdx ? ' current' : '') + (completedLevels[i] ? ' done' : '');
-    var base = ['1 · Pracinha','2 · Quintal do Vovô','3 · Bosque','4 · Sítio da Vovó','5 · Dia de Banho','6 · Shopping Pet','7 · Volta pra Casa'][i];
+    var base = ['1 · Pracinha','2 · Quintal do Vovô','3 · Bosque','4 · Sítio da Vovó','5 · Dia de Banho','6 · Shopping Pet','7 · Noite na Pracinha','8 · Volta pra Casa'][i];
     b.textContent = (completedLevels[i] ? '✔ ' : '') + base;
   });
 }
@@ -1776,6 +1807,13 @@ function loadLevel(idx){
     slipped:false, slipT:0, slipDir:1, slipCd:0,
     bathing:0, bath:false, clean:false, blockMsgCd:0
   } : null;
+  noite = (L.theme === 'noite') ? {
+    vovo:{ x:126, dir:1, vel:0, moving:0, run:0, mode:'guide', say:'', sayT:0 },
+    stars:(L.stars || []).map(function(st, i){ return { x:st[0], y:st[1], taken:false, ph:i * 1.3 }; }),
+    starsGot:0,
+    maia:{ x:1330, state:'sleep', t:0, woke:false, passed:false, quiet:false },
+    lantern:false, said:{}, chargeFx:0
+  } : null;
   shopping = (L.theme === 'shopping') ? {
     mamae:{ x:72, home:72, dir:1, vel:0, moving:0, run:0, mode:'follow', modeT:0, restT:0, chaseT:0, cd:0, say:'', sayT:0, sayFlip:false },
     toy:false, toyBusy:0, outfit:false, dressed:false, dressBusy:0, parade:0,
@@ -1817,6 +1855,9 @@ function objectivesDone(){
   if(L && L.objective && L.objective.toy && !(shopping && shopping.toy)) return false;
   if(L && L.objective && L.objective.outfit && !(shopping && shopping.outfit)) return false;
   if(L && L.objective && L.objective.cat && !(shopping && shopping.catDone)) return false;
+  if(L && L.objective && L.objective.stars && !(noite && noite.starsGot >= noite.stars.length)) return false;
+  if(L && L.objective && L.objective.maia && !(noite && noite.maia.passed)) return false;
+  if(L && L.objective && L.objective.lantern && !(noite && noite.lantern)) return false;
   return true;
 }
 function addFloater(x,y,text,color){ floaters.push({x:x,y:y,text:text,color:color||'#fff',life:70}); }
@@ -1891,6 +1932,10 @@ function doBark(){
       sfx('meow'); addFloater(shopping.cat.x, 92, 'MIAU!! 😱', '#fff');
       say('O latido assustou o gato da vitrine! Ele vai sair correndo, sem se machucar! 🐱💨', 4);
     }
+  }
+  if(noite && L.theme === 'noite' && noite.maia.state === 'sleep' &&
+     Math.abs(noite.maia.x - (molly.x + molly.w/2)) < 150){
+    wakeMaia(); /* latir perto acorda a Maia: ela resmunga, sem punicao */
   }
   enemies.forEach(function(e){
     if(e.gone) return;
@@ -2602,6 +2647,155 @@ function updateShopping(){
   }
 }
 
+
+/* ============ Noite na pracinha: a sequencia da fase ============
+   Fase calma de passeio noturno, sem inimigos nem buracos:
+   1. O Vovo acompanha a fase inteira um pouquinho a frente, com a
+      lanterna acesa iluminando o caminho de pedrinhas, falando pelo
+      caminho. Ele nunca bloqueia a rota nem captura a Molly.
+   2. Molly coleta 10 biscoitinhos e 5 estrelinhas brilhantes.
+   3. A Maia dorme no banco: passar quietinha (sem latir perto)
+      ganha bonus; latir perto acorda ela, que resmunga sem punicao
+      nenhuma e volta a dormir.
+   4. Seguindo a luz da lanterna ate o fim do caminho, o carrinho
+      de pipoca abre como nas outras fases. */
+function noiteHint(){
+  if(!noite) return L.hint;
+  var mx = molly.x + molly.w/2;
+  if(mx < 1050) return 'Segue a luz da lanterna do Vovô e colete as estrelinhas! 🏮⭐';
+  if(!noite.maia.passed) return 'Shhh... passe quietinha pela Maia dormindo, sem latir! 🤫💤';
+  if(noite.starsGot < noite.stars.length) return 'Colete as estrelinhas que faltam! ⭐ ' + noite.starsGot + '/' + noite.stars.length;
+  if(got.biscuits < need.biscuits) return 'Pegue os biscoitos que faltam e siga a luz do Vovô! 🍪🏮';
+  if(!noite.lantern) return 'Segue a luz da lanterna do Vovô até o fim do caminho! 🏮';
+  return 'Chegue ao carrinho de pipoca! 🍿🌙';
+}
+function noiteSay(key, vovoText, msgText){
+  if(noite.said[key]) return;
+  noite.said[key] = true;
+  if(vovoText) actorSay(noite.vovo, vovoText, 220);
+  if(msgText) say(msgText, 5);
+  sfx('pop');
+}
+function wakeMaia(){
+  if(!noite || noite.maia.state !== 'sleep') return;
+  noite.maia.state = 'awake'; noite.maia.t = 260; noite.maia.woke = true;
+  addFloater(noite.maia.x, 150, 'Hmm... quem fez barulho? 😴', '#fff');
+  sfx('yip', 380); heartBurst(noite.maia.x, 178);
+  say('A Maia acordou resmungando... sem problema, ela já volta a dormir. Shhh! 🤫💤', 4);
+}
+function moveVovoTo(v, target, speed){
+  /* Mesmo andar humano do quintal: acelera e freia aos poucos,
+     cadencia presa a distancia (1 quadro a cada 12.5px de chao),
+     entao os pes plantam sem arrastar e nada encolhe ou gira. */
+  var dx = target - v.x;
+  if(Math.abs(dx) < 3 && Math.abs(v.vel) < 0.18){ v.x = target; v.vel = 0; v.moving = 0; return true; }
+  v.dir = dx >= 0 ? 1 : -1;
+  var alvo = v.dir * Math.min(speed, Math.max(0.3, Math.abs(dx) * 0.06));
+  v.vel += Math.max(-0.045, Math.min(0.045, alvo - v.vel));
+  var antes = v.x;
+  v.x += v.vel;
+  if((dx > 0 && v.x > target) || (dx < 0 && v.x < target)) v.x = target;
+  v.moving = Math.abs(v.x - antes);
+  v.run += v.moving / 12.5;
+  if(v.moving > 0.25 && Math.floor(v.run) !== Math.floor(v.run - v.moving / 12.5))
+    particles.push({x:v.x - (v.vel >= 0 ? 1 : -1) * 7, y:215, vx:-(v.vel >= 0 ? 1 : -1) * 0.25, vy:-0.3, life:15, color:'#efe0bd', t:'p'});
+  return Math.abs(target - v.x) < 3 && Math.abs(v.vel) < 0.2;
+}
+function updateNoite(){
+  if(!noite || L.theme !== 'noite') return;
+  var mx = molly.x + molly.w/2, feet = molly.y + molly.h;
+  var v = noite.vovo;
+  if(v.sayT > 0) v.sayT--;
+
+  /* falas do Vovo pelo caminho, uma vez cada */
+  if(mx > 230) noiteSay('entrada', 'Segue a luz, Molly! 🏮', 'O Vovô guia o passeio com a lanterna. Encoste nele para recarregar a energia com carinho! ⚡❤️');
+  if(mx > 660) noiteSay('fonte', 'A fonte está linda! ⛲', null);
+  if(mx > 1060) noiteSay('maia', 'Shhh... a Maia dorme. 🤫', 'A Maia está dormindo no banco. Passe quietinha, sem latir perto dela! 🤫💤');
+  if(mx > 1520) noiteSay('coreto', 'O coreto todo aceso! ✨', null);
+  if(mx > 1980) noiteSay('quase', 'Quase lá, Molly! 🌙', null);
+
+  /* ---- estrelinhas brilhantes ---- */
+  noite.stars.forEach(function(st){
+    if(st.taken) return;
+    var dxS = st.x - mx, dyS = (st.y + 8) - (molly.y + molly.h/2);
+    if(dxS*dxS + dyS*dyS < 36*36){
+      st.taken = true; noite.starsGot++;
+      score += POINTS.star; energy = Math.min(100, energy + 6); lowWarned = false;
+      burst(st.x, st.y + 8, '#ffe066', 12); heartBurst(st.x, st.y);
+      particles.push({x:st.x, y:st.y + 8, vx:0, vy:0, life:24, color:'#ffe066', t:'ring'});
+      addFloater(st.x, st.y - 12, '⭐ +' + POINTS.star, '#ffe066');
+      sfx('bell'); sfx('heart');
+      if(noite.starsGot >= noite.stars.length){
+        actorSay(v, 'Todas as estrelinhas! ⭐', 230);
+        say('A Molly coletou as 5 estrelinhas da pracinha! ⭐🌙', 5);
+      } else {
+        say('Estrelinha coletada! ' + noite.starsGot + ' de ' + noite.stars.length + '. ⭐', 3);
+      }
+      updateHUD();
+    }
+  });
+
+  /* ---- Maia dormindo no banco ---- */
+  var maia = noite.maia;
+  if(maia.state === 'awake'){
+    maia.t--;
+    if(maia.t <= 0){
+      maia.state = 'sleep';
+      addFloater(maia.x, 156, 'Zzz... 💤', '#cfe0ff');
+      if(Math.abs(mx - maia.x) < 260) say('A Maia voltou a dormir, tranquila. 💤', 3);
+    }
+  }
+  if(!maia.passed && mx > maia.x + 82){
+    maia.passed = true;
+    if(!maia.woke){
+      maia.quiet = true; score += POINTS.quiet;
+      addFloater(mx, molly.y - 18, 'Passou quietinha! +' + POINTS.quiet + ' 🤫', '#ffe066');
+      actorSay(v, 'Muito bem, quietinha! 🤫', 230);
+      say('A Molly passou quietinha e a Maia nem acordou! Bônus de silêncio! 🤫⭐', 5);
+      heartBurst(mx, molly.y - 8); sfx('heart'); sfx('bell');
+    } else {
+      addFloater(mx, molly.y - 18, 'Passou pela Maia! 💤', '#cfe0ff');
+      say('A Molly passou pelo banco da Maia. Ela dorme tranquila de novo. 💤', 4);
+      sfx('heart');
+    }
+    updateHUD();
+  }
+
+  /* ---- seguir a luz ate o fim do caminho ---- */
+  if(!noite.lantern && mx > 2190){
+    noite.lantern = true; score += 250;
+    addFloater(mx, molly.y - 18, 'Seguiu a luz do Vovô! +250 🏮', '#ffe066');
+    actorSay(v, 'Chegamos, Molly! 🏮❤️', 240);
+    say('A Molly seguiu a luz da lanterna até o fim do caminho de pedrinhas! 🏮🌙', 5);
+    heartBurst(mx, molly.y - 8); sfx('gate'); updateHUD();
+  }
+
+  /* ---- Vovo guia: um pouquinho a frente, lanterna acesa ---- */
+  var alvo = objectivesDone() ? (L.gate.x - 74) : Math.max(70, Math.min(L.world - 70, mx + 86));
+  if(Math.abs(v.x - mx) > 560){ v.x = Math.max(46, mx + 96); v.vel = 0; }
+  if(Math.abs(alvo - v.x) > 8){
+    v.mode = 'guide';
+    moveVovoTo(v, alvo, Math.abs(alvo - v.x) > 190 ? 1.62 : 1.52);
+  } else {
+    v.vel *= 0.7; if(Math.abs(v.vel) < 0.03) v.vel = 0;
+    v.moving = Math.abs(v.vel); v.run += v.moving / 12.5;
+    v.mode = objectivesDone() ? 'celebrate' : 'wait';
+    if(v.moving < 0.08) v.dir = mx >= v.x ? 1 : -1; /* esperando, olha para a Molly */
+  }
+
+  /* carinho do Vovo recarrega a energia, como as amiguinhas */
+  if(Math.abs(mx - v.x) < 50 && feet > 190 && sleeping <= 0 && energy < 100){
+    energy = Math.min(100, energy + 15 * frameDt);
+    if(energy > 45) lowWarned = false;
+    if(--noite.chargeFx <= 0){
+      noite.chargeFx = 30;
+      heartBurst((mx + v.x) / 2, 168);
+      addFloater(mx, molly.y - 14, '⚡ carinho!', '#ffe066');
+      sfx('heart');
+    }
+  }
+}
+
 /* ============ Vida das amiguinhas (artes originais do mockup) ============
    Ninguem fica parada: cada uma anda, corre, segue, descansa ou brinca
    conforme a ficha do handoff, sempre perto do seu cantinho para nunca
@@ -2853,7 +3047,7 @@ function update(){
     if(moving) energy = Math.max(0, energy - dt * 3.0);
     if(energy < 30 && !lowWarned){
       lowWarned = true;
-      say(L.theme === 'banho' ? 'Molly está cansadinha... pegue um biscoito ou ganhe um abraço do Papai e da Mamãe! ⚡' : (L.theme === 'shopping' ? 'Molly está cansadinha... encoste na Mamãe para recarregar a energia! ⚡' : 'Molly está cansadinha... encoste numa amiguinha para recarregar a energia! ⚡'), 5);
+      say(L.theme === 'banho' ? 'Molly está cansadinha... pegue um biscoito ou ganhe um abraço do Papai e da Mamãe! ⚡' : (L.theme === 'shopping' ? 'Molly está cansadinha... encoste na Mamãe para recarregar a energia! ⚡' : (L.theme === 'noite' ? 'Molly está cansadinha... encoste no Vovô para recarregar a energia! ⚡' : 'Molly está cansadinha... encoste numa amiguinha para recarregar a energia! ⚡')), 5);
     }
     if(energy > 45) lowWarned = false;
     if(wantJump){ wantJump = false; if(molly.ground){ molly.vy = -7.7; molly.ground = false; sfx('jump'); } }
@@ -2864,8 +3058,9 @@ function update(){
                : (objectivesDone() ? (L.home ? 'Chegou! Vá até a família na porta de casa! 🏠❤️' : (L.theme === 'shopping' ? 'Objetivos cumpridos! Siga a seta verde até o caixa! 🛍️➜' : 'Objetivos cumpridos! Siga a seta verde até o carrinho de pipoca! 🍿➜'))
                : (L.theme === 'banho' && banho ? banhoHint()
                : (L.theme === 'shopping' && shopping ? shoppingHint()
+               : (L.theme === 'noite' && noite ? noiteHint()
                : (L.theme === 'sitio' && sitio ? sitioHint()
-               : (energy < 30 ? 'Encoste numa amiguinha para recarregar a energia! ⚡' : L.hint)))));
+               : (energy < 30 ? 'Encoste numa amiguinha para recarregar a energia! ⚡' : L.hint))))));
   if(wantHint !== hintOverride){
     hintOverride = wantHint; $('hintText').textContent = wantHint;
     /* no palco (tela cheia) não há cartão de dica nem faixa de
@@ -2964,6 +3159,7 @@ function update(){
   updateSitio();
   updateBanho();
   updateShopping();
+  updateNoite();
 
   enemies.forEach(function(e){
     if(e.flee){
@@ -3133,6 +3329,9 @@ function update(){
       if(L.objective.toy && !(shopping && shopping.toy)) faltam.push('escolher um brinquedo');
       if(L.objective.outfit && !(shopping && shopping.outfit)) faltam.push('provar a roupinha e desfilar');
       if(L.objective.cat && !(shopping && shopping.catDone)) faltam.push('espantar o gato da vitrine latindo');
+      if(L.objective.stars && !(noite && noite.starsGot >= noite.stars.length)) faltam.push('coletar as estrelinhas (' + (noite ? noite.starsGot : 0) + '/5)');
+      if(L.objective.maia && !(noite && noite.maia.passed)) faltam.push('passar quietinha pela Maia dormindo');
+      if(L.objective.lantern && !(noite && noite.lantern)) faltam.push('seguir a luz da lanterna do Vovô');
       say(L.theme === 'banho' ? 'A banheira está esperando: ' + faltam.join(', ') + '. 🛁'
           : (L.theme === 'shopping' ? 'O caixa espera um pouquinho: ' + faltam.join(', ') + '. Volte com calma! 🛍️'
                               : 'O carrinho de pipoca ainda está fechado: ' + faltam.join(', ') + '. 🔒🍿'), 3);
@@ -3194,6 +3393,9 @@ function completeLevel(){
       (L.objective.toy ? '<span class="rw">🧸 pelúcia escolhida</span>' : '') +
       (L.objective.outfit ? '<span class="rw">👗 roupinha rosa 🎀</span>' : '') +
       (L.objective.cat ? '<span class="rw">🐱 gato espantado</span>' : '') +
+      (L.objective.stars ? '<span class="rw">⭐ ' + (noite ? noite.starsGot : 0) + '/5 estrelinhas</span>' : '') +
+      (L.objective.maia ? '<span class="rw">' + (noite && noite.maia.quiet ? '🤫 passou quietinha' : '💤 passou pela Maia') + '</span>' : '') +
+      (L.objective.lantern ? '<span class="rw">🏮 seguiu a luz do Vovô</span>' : '') +
       '<span class="rw">🏆 Placar: ' + (totalScore).toLocaleString('pt-BR') + '</span>' +
       '<span class="rw">🕐 ' + fmtTime(elapsed) + '</span>';
     $('btnNext').textContent = '▶ Abrir a ' + LEVELS[levelIdx + 1].name;
@@ -3441,7 +3643,7 @@ function drawForeground(theme){
     return;
   }
   var t = amb();
-  ctx.fillStyle = theme==='sunset' ? 'rgba(40,84,46,.92)' : 'rgba(42,104,48,.92)';
+  ctx.fillStyle = theme==='noite' ? 'rgba(16,44,32,.95)' : (theme==='sunset' ? 'rgba(40,84,46,.92)' : 'rgba(42,104,48,.92)');
   var step = 14, par = 1.15;
   var k0 = Math.floor((camX * par) / step) - 1, k1 = k0 + Math.ceil(VW / step) + 3;
   ctx.beginPath(); ctx.moveTo(0, VH);
@@ -3626,6 +3828,7 @@ function drawBackground(){
      real, gramado cuidado e luz quente — bonito e facil de ler. */
   if(L.theme === 'banho'){ drawBanhoBackground(); return; }
   if(L.theme === 'shopping'){ drawShoppingBackground(); return; }
+  if(L.theme === 'noite'){ drawNoiteBackground(); return; }
   var t = L.theme, g = ctx.createLinearGradient(0,0,0,VH);
   if(t==='sunset'){ g.addColorStop(0,'#6b5b95'); g.addColorStop(0.38,'#c96f7d'); g.addColorStop(0.68,'#e8935c'); g.addColorStop(1,'#f7cf8e'); }
   else if(t==='forest'){ g.addColorStop(0,'#3d8fc4'); g.addColorStop(0.55,'#8fc7e2'); g.addColorStop(1,'#dcefe2'); }
@@ -5073,10 +5276,450 @@ function drawShoppingActors(){
     }
   }
 }
+/* ============ Noite na pracinha: cenario do mockup aprovado ============
+   Lua cheia, ceu estrelado, lanternas acesas, fonte iluminada,
+   coreto com luzinhas, bancos, vagalumes suaves e caminho de
+   pedrinhas. Tudo ancorado em coordenadas FIXAS do mundo (semente
+   por indice fixo), entao nada pisca, gira ou nada com a camera:
+   o unico movimento e o brilho suave dos vagalumes e da agua. */
+function noiteLamp(x, baseY){
+  var sx = x - camX; if(sx < -60 || sx > VW + 60) return;
+  var lg = ctx.createRadialGradient(sx, baseY - 52, 2, sx, baseY - 52, 44);
+  lg.addColorStop(0, 'rgba(255,214,140,.5)'); lg.addColorStop(1, 'rgba(255,214,140,0)');
+  ctx.fillStyle = lg; ctx.fillRect(sx - 46, baseY - 98, 92, 92);
+  ell(sx, baseY + 2, 26, 4.6, 'rgba(255,214,140,.16)'); /* pocinha de luz no chao */
+  rr(sx - 2.2, baseY - 44, 4.4, 44, 2, '#23272e');
+  rr(sx - 5, baseY - 4, 10, 4, 2, '#23272e');
+  circ(sx, baseY - 46, 3.4, '#2e333b');
+  /* vidro quente da lanterna */
+  ctx.fillStyle = '#ffd98a';
+  ctx.beginPath();
+  ctx.moveTo(sx - 6, baseY - 46); ctx.lineTo(sx - 4.4, baseY - 60);
+  ctx.lineTo(sx + 4.4, baseY - 60); ctx.lineTo(sx + 6, baseY - 46);
+  ctx.closePath(); ctx.fill();
+  circ(sx, baseY - 53, 3.2, '#fff3c9');
+  ctx.strokeStyle = '#23272e'; ctx.lineWidth = 1.7;
+  ctx.beginPath();
+  ctx.moveTo(sx - 6, baseY - 46); ctx.lineTo(sx - 4.4, baseY - 60);
+  ctx.lineTo(sx + 4.4, baseY - 60); ctx.lineTo(sx + 6, baseY - 46);
+  ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx, baseY - 60); ctx.lineTo(sx, baseY - 46); ctx.stroke();
+  ctx.fillStyle = '#23272e';
+  ctx.beginPath(); ctx.moveTo(sx - 8, baseY - 60); ctx.lineTo(sx, baseY - 68); ctx.lineTo(sx + 8, baseY - 60); ctx.closePath(); ctx.fill();
+  circ(sx, baseY - 69.5, 1.9, '#d9b45c');
+}
+function noiteBench(x, baseY){
+  var sx = x - camX; if(sx < -80 || sx > VW + 80) return;
+  shadow(sx, baseY + 3, 42);
+  rr(sx - 40, baseY - 34, 80, 5.4, 2.4, '#7a4a21');
+  rr(sx - 40, baseY - 25, 80, 5.4, 2.4, '#8a5a2b');
+  rr(sx - 42, baseY - 15, 84, 6, 2.6, '#96632f');
+  ctx.fillStyle = 'rgba(255,214,140,.18)'; ctx.fillRect(sx - 42, baseY - 15, 84, 1.8);
+  rr(sx - 36, baseY - 9, 5, 9, 1.6, '#23272e'); rr(sx + 31, baseY - 9, 5, 9, 1.6, '#23272e');
+  rr(sx - 40, baseY - 36, 4.4, 22, 1.6, '#5d3f20'); rr(sx + 35.6, baseY - 36, 4.4, 22, 1.6, '#5d3f20');
+}
+function noiteFountain(x, baseY){
+  var sx = x - camX; if(sx < -110 || sx > VW + 110) return;
+  var t = amb();
+  var lg = ctx.createRadialGradient(sx, baseY - 40, 4, sx, baseY - 40, 66);
+  lg.addColorStop(0, 'rgba(160,210,255,.30)'); lg.addColorStop(1, 'rgba(160,210,255,0)');
+  ctx.fillStyle = lg; ctx.fillRect(sx - 68, baseY - 108, 136, 112);
+  shadow(sx, baseY + 3, 58);
+  /* bacia de pedra */
+  ell(sx, baseY - 4, 56, 10, '#5b6472');
+  ell(sx, baseY - 8, 56, 10, '#79828f');
+  ell(sx, baseY - 9, 48, 7.6, '#2e5f86');
+  ell(sx, baseY - 10, 44, 6.4, '#3d7cae');
+  ell(sx - 14, baseY - 11.4, 13, 2, 'rgba(210,240,255,.65)');
+  ell(sx + 18, baseY - 9, 9, 1.6, 'rgba(210,240,255,.45)');
+  /* pedestal e bacia de cima */
+  rr(sx - 5, baseY - 38, 10, 28, 3, '#79828f');
+  ell(sx, baseY - 38, 24, 6, '#8b94a1');
+  ell(sx, baseY - 40, 20, 4.6, '#3d7cae');
+  rr(sx - 3, baseY - 56, 6, 16, 2.4, '#79828f');
+  ell(sx, baseY - 56, 12, 3.6, '#8b94a1');
+  circ(sx, baseY - 62, 3.4, '#aeb8c4');
+  /* jatos de agua: arcos suaves com gotinhas descendo em ciclo */
+  ctx.strokeStyle = 'rgba(190,232,255,.8)'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+  [-1, 1].forEach(function(sd){
+    ctx.beginPath();
+    ctx.moveTo(sx, baseY - 62);
+    ctx.quadraticCurveTo(sx + sd * 17, baseY - 72, sx + sd * 21, baseY - 42);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(sx + sd * 19, baseY - 40);
+    ctx.quadraticCurveTo(sx + sd * 36, baseY - 46, sx + sd * 42, baseY - 12);
+    ctx.stroke();
+  });
+  for(var dp = 0; dp < 10; dp++){
+    var ph = (t * 0.55 + dp * 0.1) % 1;
+    var side = dp % 2 ? 1 : -1;
+    var dxp = sx + side * (20 + ph * 22), dyp = baseY - 42 + ph * ph * 30;
+    ctx.save(); ctx.globalAlpha = 0.75 * (1 - ph * 0.5);
+    circ(dxp, dyp, 1.5, '#cfeeff'); ctx.restore();
+  }
+  sparkle(sx - 26, baseY - 16, 4, 0.3 + 0.3 * Math.abs(Math.sin(t * 2.2)));
+  sparkle(sx + 30, baseY - 22, 3.4, 0.3 + 0.3 * Math.abs(Math.cos(t * 1.9)));
+}
+function noiteGazebo(x, baseY){
+  var sx = x - camX; if(sx < -130 || sx > VW + 60) return;
+  var t = amb();
+  var lg = ctx.createRadialGradient(sx + 52, baseY - 46, 4, sx + 52, baseY - 46, 78);
+  lg.addColorStop(0, 'rgba(255,214,140,.42)'); lg.addColorStop(1, 'rgba(255,214,140,0)');
+  ctx.fillStyle = lg; ctx.fillRect(sx - 30, baseY - 126, 164, 130);
+  ell(sx + 52, baseY + 3, 62, 5.4, 'rgba(10,14,34,.4)');
+  rr(sx, baseY - 7, 104, 7, 2, '#6e7684'); rr(sx + 7, baseY - 13, 90, 6, 2, '#7d8593');
+  /* colunas creme aquecidas pela luz */
+  ctx.fillStyle = '#e8dcc2';
+  [8, 34, 66, 92].forEach(function(off){ ctx.fillRect(sx + off, baseY - 66, 5, 53); });
+  ctx.fillStyle = 'rgba(255,190,110,.35)';
+  [8, 34, 66, 92].forEach(function(off){ ctx.fillRect(sx + off + 3.4, baseY - 66, 1.6, 53); });
+  /* gradil */
+  ctx.fillStyle = 'rgba(60,48,32,.8)';
+  ctx.fillRect(sx + 4, baseY - 38, 96, 3.2);
+  for(var rb = 0; rb < 9; rb++) ctx.fillRect(sx + 10 + rb * 10.4, baseY - 38, 2.2, 25);
+  rr(sx + 40, baseY - 28, 24, 15, 2, '#6e4c2a'); /* banquinho dentro do coreto */
+  /* cupula */
+  ctx.fillStyle = '#274b5e';
+  ctx.beginPath();
+  ctx.moveTo(sx - 6, baseY - 66);
+  ctx.quadraticCurveTo(sx + 10, baseY - 96, sx + 52, baseY - 100);
+  ctx.quadraticCurveTo(sx + 94, baseY - 96, sx + 110, baseY - 66);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#316078';
+  ctx.beginPath();
+  ctx.moveTo(sx - 6, baseY - 66);
+  ctx.quadraticCurveTo(sx + 10, baseY - 96, sx + 52, baseY - 100);
+  ctx.quadraticCurveTo(sx + 40, baseY - 84, sx + 34, baseY - 66);
+  ctx.closePath(); ctx.fill();
+  rr(sx - 8, baseY - 69, 120, 4.6, 2, '#1d3a49');
+  circ(sx + 52, baseY - 104, 3.6, '#d9b45c');
+  rr(sx + 50.8, baseY - 101, 2.4, 5, 1, '#d9b45c');
+  /* luzinhas sob a cupula, brilho constante (nada pisca) */
+  for(var bl = 0; bl < 9; bl++){
+    var bx = sx + 6 + bl * 11.6, by = baseY - 62 + Math.sin(bl / 8 * Math.PI) * 5;
+    circ(bx, by, 3.4, 'rgba(255,214,140,.35)');
+    circ(bx, by, 1.7, '#ffe9a8');
+  }
+  sparkle(sx + 52, baseY - 52, 4.6, 0.35 + 0.3 * Math.abs(Math.sin(t * 2.4)));
+}
+function noiteCanopy(x, y, r, seed){
+  var tones = ['#122e22', '#173d2c', '#1d4c36', '#25603f'];
+  for(var i = 0; i < 9; i++){
+    var a = i / 9 * Math.PI * 2 + seed, d = r * (0.35 + hash(i, seed) * 0.5);
+    circ(x + Math.cos(a) * d, y + Math.sin(a) * d * 0.62, r * (0.42 + hash(seed, i) * 0.3), tones[i % tones.length]);
+  }
+  circ(x, y - r * 0.18, r * 0.62, tones[1]);
+  ell(x - r * 0.28, y - r * 0.42, r * 0.34, r * 0.16, 'rgba(180,210,255,.13)');
+}
+function noiteTree(x, baseY, s, seed){
+  var bark = '#2e2118';
+  ctx.fillStyle = bark;
+  ctx.beginPath();
+  ctx.moveTo(x - 5.5 * s, baseY);
+  ctx.quadraticCurveTo(x - 3.4 * s, baseY - 34 * s, x - 2.2 * s, baseY - 58 * s);
+  ctx.lineTo(x + 2.6 * s, baseY - 58 * s);
+  ctx.quadraticCurveTo(x + 3.6 * s, baseY - 32 * s, x + 6 * s, baseY);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = bark; ctx.lineCap = 'round'; ctx.lineWidth = 4.4 * s;
+  ctx.beginPath(); ctx.moveTo(x, baseY - 46 * s); ctx.quadraticCurveTo(x - 16 * s, baseY - 62 * s, x - 27 * s, baseY - 76 * s); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + 1 * s, baseY - 52 * s); ctx.quadraticCurveTo(x + 17 * s, baseY - 66 * s, x + 28 * s, baseY - 78 * s); ctx.stroke();
+  ctx.lineWidth = 3 * s;
+  ctx.beginPath(); ctx.moveTo(x, baseY - 56 * s); ctx.quadraticCurveTo(x - 4 * s, baseY - 76 * s, x - 8 * s, baseY - 92 * s); ctx.stroke();
+  ell(x, baseY + 1.5, 13 * s, 3 * s, 'rgba(6,12,26,.4)');
+  noiteCanopy(x - 26 * s, baseY - 84 * s, 21 * s, seed + 1);
+  noiteCanopy(x + 27 * s, baseY - 86 * s, 20 * s, seed + 2);
+  noiteCanopy(x, baseY - 102 * s, 27 * s, seed + 3);
+}
+function drawNoiteBackground(){
+  var t = amb();
+  var g = ctx.createLinearGradient(0, 0, 0, VH);
+  g.addColorStop(0, '#0a1030'); g.addColorStop(0.42, '#1b2a5e');
+  g.addColorStop(0.72, '#2e4478'); g.addColorStop(1, '#3d5484');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+  /* estrelas do ceu, semente fixa por indice: brilho suave, sem piscar */
+  var par = 0.06, step = 46, k0 = Math.floor(camX * par / step) - 1;
+  for(var k = k0; k < k0 + Math.ceil(VW / step) + 3; k++){
+    for(var row = 0; row < 3; row++){
+      var sx = k * step - camX * par + hash(k * 3 + row, 3) * 30;
+      var sy = 8 + row * 38 + hash(k + row * 7, 7) * 30;
+      var a = 0.3 + hash(k, row + 11) * 0.55 + Math.sin(t * 1.1 + k * 1.7 + row) * 0.1;
+      ctx.save(); ctx.globalAlpha = Math.max(0.12, a);
+      circ(sx, sy, 0.8 + hash(k * 5, row) * 0.9, '#ffffff'); ctx.restore();
+    }
+  }
+  /* lua cheia com halo e crateras */
+  var mg = ctx.createRadialGradient(80, 54, 8, 80, 54, 62);
+  mg.addColorStop(0, 'rgba(240,246,255,.55)'); mg.addColorStop(1, 'rgba(240,246,255,0)');
+  ctx.fillStyle = mg; ctx.fillRect(14, -10, 132, 132);
+  circ(80, 54, 25, '#eef3fb'); circ(80, 54, 22.5, '#f8fbff');
+  circ(71, 46, 4.6, 'rgba(190,202,222,.55)'); circ(89, 62, 3.6, 'rgba(190,202,222,.5)');
+  circ(84, 42, 2.6, 'rgba(190,202,222,.45)'); circ(68, 63, 2.2, 'rgba(190,202,222,.4)');
+  /* nuvenzinhas escuras derivando devagar */
+  for(var ci = 0; ci < Math.ceil(VW / 230) + 2; ci++){
+    var cx = ((ci * 230 + 150 + t * 3.2 - camX * 0.1) % (VW + 170) + VW + 170) % (VW + 170) - 85;
+    var cy = 30 + (ci % 3) * 26;
+    ctx.save(); ctx.globalAlpha = 0.5;
+    ell(cx, cy, 34, 9, '#16224c'); ell(cx - 18, cy + 3, 20, 7, '#16224c'); ell(cx + 20, cy + 3, 22, 7.4, '#16224c');
+    ctx.restore();
+  }
+  /* telhados do bairro ao longe, janelinhas acesas fixas no mundo */
+  var rp = 0.12, rw = 118, r0 = Math.floor(camX * rp / rw) - 1, base = 198;
+  ctx.fillStyle = 'rgba(16,24,54,.85)';
+  for(var r = r0; r < r0 + 7; r++){
+    var rx = r * rw - camX * rp, rh = 30 + hash(r, 3) * 16;
+    ctx.fillRect(rx + 8, base - rh, rw - 26, rh);
+    ctx.beginPath();
+    ctx.moveTo(rx, base - rh); ctx.lineTo(rx + rw / 2 - 4, base - rh - 24 - hash(r, 5) * 10); ctx.lineTo(rx + rw - 18, base - rh);
+    ctx.closePath(); ctx.fill();
+    for(var wy = base - rh + 8; wy < base - 10; wy += 13)
+      for(var wx = rx + 15; wx < rx + rw - 30; wx += 15)
+        if(hash(Math.floor(wx + camX * rp), wy) > 0.62){
+          ctx.fillStyle = 'rgba(255,214,140,.85)';
+          ctx.fillRect(wx, wy, 4.6, 6);
+          ctx.fillStyle = 'rgba(16,24,54,.85)';
+        }
+  }
+  /* colinas e faixa media em azul-petroleo */
+  var hstep = 205, hoff = -((camX * 0.18) % hstep);
+  for(var hi = -1; hi < Math.ceil(VW / hstep) + 2; hi++){
+    var big = ((hi + Math.floor(camX * 0.18 / hstep)) % 2 + 2) % 2 === 0;
+    marioHill(hoff + hi * hstep + 102, 220, big ? 196 : 138, big ? 66 : 44, '#1d3a4a', 'rgba(8,20,32,.5)', false);
+  }
+  ctx.fillStyle = '#1c4034';
+  ctx.beginPath(); ctx.moveTo(0, 222);
+  for(var mx2 = 0; mx2 <= VW; mx2 += 24){
+    ctx.quadraticCurveTo(mx2 + 12, 196 + Math.sin((mx2 + camX * 0.38) * 0.016) * 9, mx2 + 24, 208 + Math.sin((mx2 + 24 + camX * 0.38) * 0.016) * 7);
+  }
+  ctx.lineTo(VW, 222); ctx.closePath(); ctx.fill();
+  /* arvores maduras escuras, espacadas como numa praca */
+  var tstep = 215, toff = -((camX * 0.5) % tstep);
+  for(var ti = -1; ti < Math.ceil(VW / tstep) + 2; ti++){
+    var tx = toff + ti * tstep + 74;
+    var tIdx = ti + Math.floor(camX * 0.5 / tstep);
+    noiteTree(tx, 221, (tIdx % 2 === 0) ? 1.12 : 0.92, tIdx * 3 + 7);
+  }
+  bushRow(218, 0.62, '#143326', '#1a4230');
+  picketFence(215, 0.78, false);
+  /* veu azul da noite sobre o fundo: as luzes do cenario vem depois */
+  ctx.fillStyle = 'rgba(10,16,48,.34)'; ctx.fillRect(0, 0, VW, VH);
+  /* estruturas ancoradas no mundo, alinhadas com a jogabilidade */
+  noiteFountain(820, 215);
+  noiteGazebo(1668, 215);
+  noiteBench(470, 214);
+  noiteBench(2050, 214);
+  /* lanternas ao longo do caminho + fio de luzinhas entre elas */
+  for(var lampX = 180; lampX < L.world; lampX += 310){
+    var lx1 = lampX - camX, lx2 = lampX + 310 - camX;
+    if(lx2 > -40 && lx1 < VW + 40 && lampX + 310 < L.world){
+      ctx.strokeStyle = 'rgba(20,24,34,.75)'; ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(lx1, 214 - 64);
+      ctx.quadraticCurveTo((lx1 + lx2) / 2, 214 - 44, lx2, 214 - 64);
+      ctx.stroke();
+      for(var bl2 = 1; bl2 < 8; bl2++){
+        var fr = bl2 / 8;
+        var bx2 = lx1 + (lx2 - lx1) * fr;
+        var by2 = (214 - 64) + Math.sin(fr * Math.PI) * 10;
+        circ(bx2, by2 + 2.6, 3.1, 'rgba(255,214,140,.32)');
+        circ(bx2, by2 + 2.6, 1.55, '#ffe9a8');
+      }
+    }
+    noiteLamp(lampX, 214);
+  }
+  /* vagalumes: pontos fixos do mundo, deriva e brilho bem suaves */
+  var fstep = 92, fk0 = Math.floor(camX / fstep) - 1;
+  for(var fk = fk0; fk < fk0 + Math.ceil(VW / fstep) + 3; fk++){
+    var fx = fk * fstep - camX + 30 + Math.sin(t * 0.5 + fk * 1.9) * 13;
+    var fy = 158 + hash(fk, 21) * 42 + Math.sin(t * 0.8 + fk * 2.6) * 6;
+    var tw = 0.22 + 0.6 * (0.5 + 0.5 * Math.sin(t * 1.3 + fk * 2.3));
+    ctx.save(); ctx.globalAlpha = tw;
+    circ(fx, fy, 3.4, 'rgba(220,255,150,.35)'); circ(fx, fy, 1.35, '#eaffb0');
+    ctx.restore();
+  }
+  flowerBed(213, 6 - (camX * 0.9 % 13), VW, 61);
+}
+function drawNoitePlatform(p){
+  var x = p.x - camX; if(x + p.w < -12 || x > VW + 12) return;
+  if(p.y >= 200){
+    /* caminho de pedrinhas: paralelepipedos azul-acinzentados com
+       pocinhas de luz das lanternas e graminha escura na borda */
+    var gg = ctx.createLinearGradient(0, p.y, 0, VH);
+    gg.addColorStop(0, '#3a4058'); gg.addColorStop(0.4, '#2c3149'); gg.addColorStop(1, '#1d2136');
+    ctx.fillStyle = gg; ctx.fillRect(x, p.y + 6, p.w, VH - p.y);
+    for(var row = 0; row < 3; row++){
+      var ry = p.y + 17 + row * 15, step = 36;
+      var k0 = Math.floor(p.x / step) - 1;
+      for(var k = k0; k < k0 + Math.ceil(Math.min(p.w, VW + 80) / step) + 3; k++){
+        var wx = k * step + (row % 2) * 18 + hash(k, row + 31) * 7;
+        if(wx < p.x - 20 || wx > p.x + p.w + 20) continue;
+        var sx = wx - camX; if(sx < -30 || sx > VW + 30) continue;
+        ell(sx, ry, 11.5, 4.8, row % 2 ? '#363d55' : '#3d435c');
+        ell(sx - 3, ry - 1.8, 8.6, 2.6, 'rgba(200,216,245,.12)');
+        ell(sx + 5, ry + 2.4, 6.4, 1.9, 'rgba(10,14,30,.35)');
+      }
+    }
+    for(var lampX = 180; lampX < L.world; lampX += 310){
+      var lx = lampX - camX; if(lx < -70 || lx > VW + 70) continue;
+      var lg = ctx.createRadialGradient(lx, p.y + 16, 2, lx, p.y + 16, 58);
+      lg.addColorStop(0, 'rgba(255,214,140,.20)'); lg.addColorStop(1, 'rgba(255,214,140,0)');
+      ctx.fillStyle = lg; ctx.fillRect(lx - 60, p.y - 8, 120, 52);
+    }
+    var tg = ctx.createLinearGradient(0, p.y - 4, 0, p.y + 10);
+    tg.addColorStop(0, '#1e5236'); tg.addColorStop(1, '#143826');
+    ctx.fillStyle = tg;
+    ctx.beginPath();
+    ctx.moveTo(x - 2, p.y + 8); ctx.lineTo(x - 2, p.y - 2);
+    ctx.quadraticCurveTo(x + p.w / 2, p.y - 6, x + p.w + 2, p.y - 2);
+    ctx.lineTo(x + p.w + 2, p.y + 8);
+    for(var sx2 = x + p.w - 6; sx2 > x + 2; sx2 -= 13)
+      ctx.quadraticCurveTo(sx2 - 3, p.y + 13.5, sx2 - 10, p.y + 8);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(190,240,200,.22)'; ctx.fillRect(x + 2, p.y - 3.2, p.w - 4, 2);
+    return;
+  }
+  /* terraco de jardim a noite: deck de madeira com luz quente */
+  ctx.fillStyle = 'rgba(8,12,30,.35)';
+  ctx.beginPath(); ctx.ellipse(x + p.w / 2, 219, p.w * 0.44, 5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#3d2c1a';
+  [16, p.w - 22].forEach(function(off){ ctx.fillRect(x + off, p.y + 22, 6, 214 - (p.y + 22) + 4); });
+  ctx.strokeStyle = 'rgba(61,44,26,.85)'; ctx.lineWidth = 3; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x + 19, p.y + 40); ctx.lineTo(x + 44, p.y + 24); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x + p.w - 19, p.y + 40); ctx.lineTo(x + p.w - 44, p.y + 24); ctx.stroke();
+  rr(x, p.y, p.w, 15, 4, '#6e4c2a');
+  ctx.fillStyle = 'rgba(255,214,140,.28)'; ctx.fillRect(x + 2, p.y + 1.4, p.w - 4, 2.2);
+  ctx.strokeStyle = 'rgba(40,26,12,.55)'; ctx.lineWidth = 1.6;
+  for(var pl = 18; pl < p.w - 8; pl += 22){
+    ctx.beginPath(); ctx.moveTo(x + pl, p.y + 3); ctx.lineTo(x + pl, p.y + 13); ctx.stroke();
+  }
+  rr(x + 3, p.y + 15, p.w - 6, 6, 2, '#4c3420');
+  var tg2 = ctx.createLinearGradient(0, p.y - 5, 0, p.y + 4);
+  tg2.addColorStop(0, '#1e5236'); tg2.addColorStop(1, '#143826');
+  ctx.fillStyle = tg2;
+  ctx.beginPath();
+  ctx.moveTo(x - 1, p.y + 3); ctx.lineTo(x - 1, p.y - 2);
+  ctx.quadraticCurveTo(x + p.w / 2, p.y - 6.4, x + p.w + 1, p.y - 2);
+  ctx.lineTo(x + p.w + 1, p.y + 3); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(190,240,200,.22)'; ctx.fillRect(x + 2, p.y - 3.6, p.w - 4, 1.8);
+}
+function drawStarItem(cx, cy, ph){
+  var t = amb();
+  var bobY = Math.sin(t * 2.2 + ph) * 2.4;
+  var lg = ctx.createRadialGradient(cx, cy + bobY, 2, cx, cy + bobY, 24);
+  lg.addColorStop(0, 'rgba(255,224,120,.55)'); lg.addColorStop(1, 'rgba(255,224,120,0)');
+  ctx.fillStyle = lg; ctx.fillRect(cx - 26, cy + bobY - 26, 52, 52);
+  ctx.save(); ctx.translate(cx, cy + bobY); ctx.rotate(Math.sin(t * 1.6 + ph) * 0.14);
+  ctx.beginPath();
+  for(var i = 0; i < 10; i++){
+    var a = -Math.PI / 2 + i * Math.PI / 5, rad = i % 2 ? 4.6 : 10.4;
+    var px = Math.cos(a) * rad, py = Math.sin(a) * rad;
+    if(i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+  }
+  ctx.closePath();
+  var sg = ctx.createLinearGradient(0, -11, 0, 11);
+  sg.addColorStop(0, '#ffe98a'); sg.addColorStop(1, '#f5b81e');
+  ctx.fillStyle = sg; ctx.fill();
+  ctx.strokeStyle = '#c47f08'; ctx.lineWidth = 1.7; ctx.lineJoin = 'round'; ctx.stroke();
+  circ(-2.6, -3.4, 1.7, 'rgba(255,255,255,.85)');
+  ctx.restore();
+  sparkle(cx + 13, cy + bobY - 10, 4.2, 0.35 + 0.4 * Math.abs(Math.sin(t * 2.6 + ph)));
+}
+function drawNoiteActors(){
+  if(!noite) return;
+  var gy = 214, t = amb();
+  /* estrelinhas coletaveis */
+  noite.stars.forEach(function(st){
+    if(st.taken) return;
+    var sx = st.x - camX; if(sx < -40 || sx > VW + 40) return;
+    drawStarItem(sx, st.y + 8, st.ph);
+  });
+  /* banco da Maia com cobertinha xadrez e a Maia dormindo */
+  var maia = noite.maia, bx = maia.x - camX;
+  if(bx > -100 && bx < VW + 100){
+    noiteBench(maia.x, gy);
+    /* cobertinha xadrez sobre o assento */
+    rr(bx - 34, gy - 17.5, 68, 9, 3, '#a83a3a');
+    ctx.fillStyle = 'rgba(255,230,200,.5)';
+    for(var ch = 0; ch < 5; ch++) ctx.fillRect(bx - 30 + ch * 13.6, gy - 17.5, 3.4, 9);
+    ctx.fillStyle = 'rgba(90,20,20,.45)'; ctx.fillRect(bx - 34, gy - 13.4, 68, 2.4);
+    var awake = maia.state === 'awake';
+    var breathe = 1 + Math.sin(t * (awake ? 3.4 : 1.5)) * (awake ? 0.006 : 0.014);
+    if(animalWalkReady('maia') && spriteReady(ANIMAL_REST.maia)){
+      drawAnimalSprite(ANIMAL_REST.maia, ANIMAL_WALK.maia[1], bx, gy - 13, 48 * 0.92, 1, breathe, false, false, 1, false);
+    } else if(spriteReady(SPRITES.maia)){
+      drawSprite(SPRITES.maia, bx, gy - 13, 44, 1, 0, breathe);
+    }
+    if(!awake){
+      var zz = (t * 0.3) % 1;
+      ctx.save(); ctx.globalAlpha = 0.9 * (1 - zz);
+      ctx.fillStyle = '#cfe0ff'; ctx.font = '800 ' + (9 + zz * 6) + 'px "Baloo 2", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('Z', bx + 24 + zz * 9, gy - 46 - zz * 15);
+      ctx.restore();
+      ctx.fillStyle = '#cfe0ff'; ctx.font = '800 10px "Baloo 2", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('z', bx + 18, gy - 40 + Math.sin(t * 1.5) * 1.4);
+    } else {
+      ctx.fillStyle = '#ffe066'; ctx.font = '800 14px "Baloo 2", sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('!', bx + 26, gy - 48 + Math.sin(t * 6) * 1.2);
+    }
+    drawNameBalloon(bx, gy - 62, awake ? 'Maia' : 'Maia 💤', Math.sin(t * 2.2) * 1);
+  }
+  /* Vovo guia com a lanterna: mesmo ciclo e mesma escala do quintal */
+  var v = noite.vovo, vx = v.x - camX;
+  if(vx > -110 && vx < VW + 110){
+    var vDir = Math.abs(v.vel || 0) > 0.08 ? (v.vel >= 0 ? 1 : -1) : (v.dir || 1);
+    shadow(vx, 216, 17);
+    if((v.moving || 0) > 0.03 && VOVO_WALK.every(spriteReady)){
+      var runV = v.run || 0, vIdx = Math.floor(runV) % 4, vPhase = runV - Math.floor(runV);
+      var vBlend = vPhase > 0.6 ? (vPhase - 0.6) / 0.4 : 0;
+      vBlend = vBlend * vBlend * (3 - 2 * vBlend) * 0.8;
+      var vBob = -Math.abs(Math.sin(runV * Math.PI / 2)) * 1.5;
+      var vLean = vDir * (0.018 + 0.01 * Math.sin(runV * Math.PI));
+      drawAnimalSprite(VOVO_WALK[vIdx], VOVO_WALK[1], vx, 216 + vBob, 88, vDir, 1, false, false, 1, true, 1 - vBlend * 0.55, 0.497, vLean);
+      if(vBlend > 0.02)
+        drawAnimalSprite(VOVO_WALK[(vIdx + 1) % 4], VOVO_WALK[1], vx, 216 + vBob, 88, vDir, 1, false, false, 1, true, vBlend, 0.497, vLean);
+    } else if(VOVO_WALK.every(spriteReady)){
+      var celeb = v.mode === 'celebrate' ? -Math.abs(Math.sin(t * 5.4)) * 3.4 : 0;
+      drawAnimalSprite(VOVO_WALK[1], VOVO_WALK[1], vx, 216 + celeb, 88, vDir, 1 + Math.sin(t * 2) * 0.008, false, false, 1, true, 1, 0.497, 0);
+      if(v.mode === 'celebrate'){
+        drawHeart(vx + 24, 132 + Math.sin(t * 3.6) * 2.4, 1.25);
+        drawHeart(vx - 16, 120 + Math.sin(t * 4.1 + 1) * 2.2, 1.05);
+      }
+    } else {
+      drawPerson(vx - 16, 214, 'vovo');
+    }
+    /* lanterna na mao da frente, balancando com o passo */
+    var swing = (v.moving || 0) > 0.03 ? Math.sin((v.run || 0) * Math.PI / 2) * 2.6 : Math.sin(t * 1.8) * 0.8;
+    var lanX = vx + vDir * 24 + swing, lanY = 186 + Math.abs(swing) * 0.5;
+    var lg2 = ctx.createRadialGradient(lanX, lanY, 2, lanX, lanY, 58);
+    lg2.addColorStop(0, 'rgba(255,214,140,.68)'); lg2.addColorStop(1, 'rgba(255,214,140,0)');
+    ctx.fillStyle = lg2; ctx.fillRect(lanX - 54, lanY - 54, 108, 108);
+    ell(lanX + vDir * 6, 216, 34, 5.4, 'rgba(255,214,140,.18)');
+    ctx.strokeStyle = '#2e2a24'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(lanX, lanY - 9, 5.4, Math.PI, 0); ctx.stroke();
+    rr(lanX - 6.4, lanY - 9.6, 12.8, 3.4, 1.6, '#2e2a24');
+    ctx.fillStyle = '#ffd98a';
+    ctx.beginPath();
+    ctx.moveTo(lanX - 5.6, lanY + 7); ctx.lineTo(lanX - 4.2, lanY - 6.4);
+    ctx.lineTo(lanX + 4.2, lanY - 6.4); ctx.lineTo(lanX + 5.6, lanY + 7);
+    ctx.closePath(); ctx.fill();
+    circ(lanX, lanY, 3, '#fff3c9');
+    ctx.strokeStyle = '#2e2a24'; ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(lanX - 5.6, lanY + 7); ctx.lineTo(lanX - 4.2, lanY - 6.4);
+    ctx.lineTo(lanX + 4.2, lanY - 6.4); ctx.lineTo(lanX + 5.6, lanY + 7);
+    ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(lanX, lanY - 6.4); ctx.lineTo(lanX, lanY + 7); ctx.stroke();
+    rr(lanX - 6.4, lanY + 7, 12.8, 3.2, 1.6, '#2e2a24');
+    drawNameBalloon(vx, 216 - 88 - 15, 'Vovô', Math.sin(t * 2.4) * 1.1);
+    if(v.sayT > 0 && v.say) drawSpeechBalloon(vx, 216 - 88 - 42, v.say);
+  }
+}
+
 function drawPlatform(p){
   var x = p.x - camX; if(x + p.w < -12 || x > VW+12) return;
   if(L && L.theme === 'banho'){ drawBanhoFurniture(p); return; }
   if(L && L.theme === 'shopping'){ drawShoppingFurniture(p); return; }
+  if(L && L.theme === 'noite'){ drawNoitePlatform(p); return; }
   if(L && L.theme === 'sitio' && p.y < 200 && p.x >= 1035 && p.x <= 1285){
     /* pedra grande e achatada do riacho, com graminha no topo:
        plataforma de pular bem visivel e alcancavel */
@@ -6110,12 +6753,17 @@ function draw(){
     drawSign(700, 190, 'BRINQUEDOS');
     drawSign(1620, 190, 'AQUÁRIO');
   }
+  if(L.theme==='noite'){
+    drawSign(205, 190, 'NOITE NA PRACINHA');
+    drawSign(1186, 190, 'MAIA DORMINDO');
+    drawSign(2060, 190, 'SEGUE A LUZ');
+  }
   if(L.theme==='banho'){
     drawSign(150, 190, 'DIA DE BANHO');
     drawSign(830, 190, 'PETISCO?');
     drawSign(1690, 190, 'BANHEIRO');
   }
-  drawSign(L.checkpoint, 190, L.theme==='sitio' ? 'PULE NAS PEDRAS' : (L.theme==='banho' ? 'SABÃO!' : (L.theme==='shopping' ? 'ROUPINHAS' : 'CHECKPOINT')));
+  drawSign(L.checkpoint, 190, L.theme==='sitio' ? 'PULE NAS PEDRAS' : (L.theme==='banho' ? 'SABÃO!' : (L.theme==='shopping' ? 'ROUPINHAS' : (L.theme==='noite' ? 'SHHH...' : 'CHECKPOINT'))));
   if(checkpointHit){ /* bandeirinha acesa e acenando */
     var cpx = L.checkpoint - camX;
     if(cpx > -40 && cpx < VW+10){
@@ -6147,6 +6795,7 @@ function draw(){
   }
   if(L.theme==='banho' && banho) drawBanhoActors();
   if(L.theme==='shopping' && shopping) drawShoppingActors();
+  if(L.theme==='noite' && noite) drawNoiteActors();
   L.npcs.forEach(drawDogNPC);
   if(objectivesDone()){
     var ggx = L.gate.x - camX;
