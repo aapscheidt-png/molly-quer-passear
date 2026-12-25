@@ -666,8 +666,8 @@
               <div class="member"><span class="face"><img class="mamae" data-sprite="mamae.png" alt="Mamãe" /></span>Mamãe<span class="role">convence com petisco</span></div>
               <div class="member"><span class="face"><img data-sprite="vovo.png" alt="Vovô" /></span>Vovô<span class="role">contador de histórias</span></div>
               <div class="member"><span class="face"><img data-sprite="molly-front.png" alt="Molly" /></span>Molly<span class="role">cheia de energia!</span></div>
-              <div class="member"><span class="face"><img data-sprite="samara-front.webp" alt="Titia Samara" style="height:82px" /></span>Titia Samara<span class="role">quer esmagar de abraço!</span></div>
-              <div class="member"><span class="face"><img data-sprite="jean-front.webp" alt="Tio Jean" /></span>Tio Jean<span class="role">o rei do churrasco</span></div>
+              <div class="member"><span class="face"><img data-sprite="samara-front.webp" alt="Titia Samara" style="height:98px" /></span>Titia Samara<span class="role">quer esmagar de abraço!</span></div>
+              <div class="member"><span class="face"><img data-sprite="jean-front.webp" alt="Tio Jean" style="height:104px" /></span>Tio Jean<span class="role">o rei do churrasco</span></div>
             </div>
             <div class="howto">
               🚶 <b>Andar:</b> botões verdes ou setas do teclado<br />
@@ -1030,13 +1030,19 @@ function loadHuman(name, file, anchor, ground, refH){
   if(refH) SPRITES[name].refH = refH;
   return SPRITES[name];
 }
+/* refH 404 nos quadros de corrida da Samara (mesmo truque da Mamae):
+   o conteudo dos quadros de apoio mede 400-408px e o de voo 381px,
+   contra 429px dela parada de frente; dividindo tudo por 430 ela
+   encolhia ~7% ao sair correndo. Com refH 404 a corrida tem a mesma
+   altura e o mesmo tamanho de cabeca dela parada, escala unica nos
+   6 quadros e o voo continua com os pes acima do chao. */
 var SAMARA_RUN = [
-  loadHuman('samaraRun1','samara-run-1.webp',0.56,0),
-  loadHuman('samaraRun2','samara-run-2.webp',0.58,0),
-  loadHuman('samaraRun3','samara-run-3.webp',0.52,30),
-  loadHuman('samaraRun4','samara-run-4.webp',0.55,0),
-  loadHuman('samaraRun5','samara-run-5.webp',0.57,0),
-  loadHuman('samaraRun6','samara-run-6.webp',0.52,30)
+  loadHuman('samaraRun1','samara-run-1.webp',0.56,0,404),
+  loadHuman('samaraRun2','samara-run-2.webp',0.58,0,404),
+  loadHuman('samaraRun3','samara-run-3.webp',0.52,30,404),
+  loadHuman('samaraRun4','samara-run-4.webp',0.55,0,404),
+  loadHuman('samaraRun5','samara-run-5.webp',0.57,0,404),
+  loadHuman('samaraRun6','samara-run-6.webp',0.52,30,404)
 ];
 loadHuman('samaraFront','samara-front.webp',0.50,0);
 loadHuman('samaraTired','samara-tired.webp',0.52,0);
@@ -4425,8 +4431,14 @@ function drawJean(){
     }
   }
   if(x < -90 || x > VW+70) return;
-  shadow(x, 217, 18);
-  var hJ = 92;
+  shadow(x, 217, 22);
+  /* Jean e Samara sao desenhados em proporcao realista (cabeca menor
+     que a dos chibis Vovo/Papai/Mamae), entao na mesma altura nominal
+     eles liam bem menores que os outros humanos (Anderson,
+     2026-12-25, comparando com o vovo). hJ 112 / hSa 104 poe os dois
+     na mesma faixa visual dos demais, Samara um pouco mais baixinha
+     que o Jean, pes na mesma linha 216 em todas as poses. */
+  var hJ = 112;
   if(j.state === 'stepAside' || j.state === 'return'){
     /* andando de verdade: ciclo quadro a quadro, cadencia pela
        distancia, pes plantados na mesma linha */
@@ -6685,8 +6697,8 @@ function drawEnemy(e){
        cadencia presa a distancia, cansada com as maos nos joelhos
        e agachada esmagando de abraco. Mesma escala e mesma linha
        dos pes em todas as poses: sem deslizar, girar ou encolher. */
-    var cxSa = x + 16, hSa = 86; /* um pouco mais baixinha que o Jean (92), proporcional, pes no mesmo chao */
-    shadow(cxSa, 217, 19);
+    var cxSa = x + 16, hSa = 104; /* um pouco mais baixinha que o Jean (112), proporcional, pes no mesmo chao */
+    shadow(cxSa, 217, 21);
     if(e.mode === 'chase' || e.mode === 'return'){
       var sBob = -Math.abs(Math.sin((e.run || 0) * Math.PI / 3)) * 0.8;
       drawHumanCycle(e, SAMARA_RUN, e.run || 0, cxSa, 216 + sBob, hSa, e.dir || 1, (e.dir || 1) * 0.032);
