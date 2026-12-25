@@ -1019,10 +1019,15 @@ loadSprite('calopsita', 'calopsita.png', 1);
    oferecer, abrir caminho, esperar, cansar e abracar. anchor = eixo
    do tronco dentro do sprite (a cabeca nao salta de lado entre os
    quadros); ground = altura dos pes acima do chao no quadro de voo. */
-function loadHuman(name, file, anchor, ground){
+function loadHuman(name, file, anchor, ground, refH){
   loadSprite(name, file, 1);
   SPRITES[name].anchor = anchor;
   SPRITES[name].ground = ground || 0;
+  /* refH: altura de referencia da arte em px da fonte que corresponde
+     a standingH na tela. Sem ele vale o canvas de 430; com ele, a
+     escala sai da altura real do desenho (sem a margem transparente
+     do canvas), entao o personagem nao encolhe ao trocar de pose. */
+  if(refH) SPRITES[name].refH = refH;
   return SPRITES[name];
 }
 var SAMARA_RUN = [
@@ -1082,13 +1087,28 @@ loadHuman('papaiWait','papai-pose-1.webp',0.47,0);
 loadHuman('papaiLaugh','papai-pose-2.webp',0.70,0);
 loadHuman('papaiHug','papai-pose-3.webp',0.35,0);
 loadHuman('papaiCeleb','papai-pose-4.webp',0.47,0);
+/* Escala da Mamae normalizada pela altura do CONTEUDO, nao do canvas
+   (Anderson, Shopping Pet: ela encolhia ao correr). Parada de frente
+   (mamae.png, recorte justo) ela e desenhada com standingH inteiro;
+   os quadros de corrida tem canvas 430x430 mas o desenho mede so
+   378-391px de altura (margem transparente em cima), e as poses sao
+   recortes justos de 360-370px: dividindo tudo por 430 ela perdia
+   ~11% de altura e de cabeca ao sair do lugar. refH 388 (altura
+   tipica do conteudo da corrida, quadro de apoio) faz a corrida ter
+   a mesma altura dela parada e poe corrida e poses na MESMA escala
+   da fonte: cabeca do mesmo tamanho em qualquer pose, escala unica
+   nos 8 quadros (nada de crescer/encolher entre passadas; o sobe e
+   desce natural ja vem no topo de cada quadro) e pes na mesma linha
+   baseY, pois a base do canvas e a linha dos pes no apoio e o quadro
+   de voo mantem os pes acima do chao como desenhado. Vale para o
+   Shopping e para o Dia de Banho, que usam o mesmo drawParent. */
 var MAMAE_RUN = [1,2,3,4,5,6,7,8].map(function(i){
-  return loadHuman('mamaeRun'+i, 'mamae-run-'+i+'.webp', 0.50, 0);
+  return loadHuman('mamaeRun'+i, 'mamae-run-'+i+'.webp', 0.50, 0, 388);
 });
-loadHuman('mamaeCoax','mamae-pose-1.webp',0.44,0);
-loadHuman('mamaeLaugh','mamae-pose-2.webp',0.60,0);
-loadHuman('mamaeHug','mamae-pose-3.webp',0.50,0);
-loadHuman('mamaeCeleb','mamae-pose-4.webp',0.50,0);
+loadHuman('mamaeCoax','mamae-pose-1.webp',0.44,0,388);
+loadHuman('mamaeLaugh','mamae-pose-2.webp',0.60,0,388);
+loadHuman('mamaeHug','mamae-pose-3.webp',0.50,0,388);
+loadHuman('mamaeCeleb','mamae-pose-4.webp',0.50,0,388);
 /* Shopping Pet: Molly de roupinha rosa com lacinho (mesmo trote de
    4 quadros, mesma escala e linha de patas) e o gato da vitrine
    (sentado provocando, assustado, correndo em 2 quadros). */
@@ -1199,7 +1219,7 @@ function drawSprite(sp, cx, baseY, targetH, dir, tilt, squash){
    ou arrastar entre um quadro e outro. */
 function drawHuman(sp, cx, baseY, standingH, dir, alpha, tilt, squash){
   if(!spriteReady(sp)) return false;
-  var scale = standingH / 430;
+  var scale = standingH / (sp.refH || 430);
   var w = sp.img.naturalWidth * scale, h = sp.img.naturalHeight * scale;
   ctx.save();
   if(alpha !== undefined) ctx.globalAlpha = alpha;
